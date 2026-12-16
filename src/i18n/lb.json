@@ -37,7 +37,9 @@
     "offers": "Kritt Offeren",
     "offersShort": "Offeren",
     "pricing": "Präisser",
-    "premium": "Mäin Abo"
+    "premium": "Mäin Abo",
+    "legal": "Impressum",
+    "terms": "Allgemeng Konditiounen"
   },
   "errors": {
     "network": "Keng Verbindung mam Server. Kontrolléiert Äert Netz a probéiert et nach eng Kéier.",
@@ -82,7 +84,7 @@
     "pwdHint": "Mindestens 8 Zeechen.",
     "confirmPwd": "Passwuert bestätegen",
     "forgot": "Passwuert vergiess?",
-    "consent": "Ech sinn domat averstanen, datt meng Donnéeë veraarbecht ginn, fir datt Cap Emploi Luxembourg funktionéiert, no der Politik vum",
+    "consent": "Ech akzeptéieren déi allgemeng Konditiounen an d’Veraarbechtung vu menge Donnéeë fir de Fonctionnement vu Cap Emploi Luxembourg:",
     "loginCta": "Umellen",
     "signupCta": "Mäi Kont uleeën",
     "haveAccount": "Scho e Kont?",
@@ -347,34 +349,54 @@
   },
   "privacy": {
     "title": "Dateschutzerklärung",
+    "intro": "Dës Säit erkläert, wéi eng Donnéeë Cap Emploi benotzt, firwat, a wéi Dir Är Rechter ausübt (RGPD).",
     "who": {
-      "h": "Verantwortlechen",
-      "p": "Cap Emploi Luxembourg gëtt vum Yorrick Pellegri, Lëtzebuerg, erausginn. Dësen Text ass eng Lancementsversioun, déi nach muss validéiert ginn, ier de Site fir de Public opgemaach gëtt."
+      "h": "Verantwortleche fir d’Veraarbechtung",
+      "p": "{editor}, {address}, Editeur vu Cap Emploi Luxembourg."
     },
     "data": {
       "h": "Veraarbecht Donnéeën",
-      "p": "E-Mail-Adress, verschlësselt Passwuert, Kandidateprofil a CV, Ziler an Notizen, wëchentlech Zieler a generéiert Dokumenter. Si déngen eleng dofir, datt Äre Beräich funktionéiert."
+      "p": "E-Mail-Adress, verschlësselt Passwuert, Kandidateprofil a CV, Ziler an Notizen, Kandidaturen, kritt Offeren, generéiert Dokumenter a Benotzungszieler. Si déngen nëmme fir Ären Espace fonctionéieren ze loossen."
+    },
+    "basis": {
+      "h": "Legal Basen",
+      "p": "D’Ausféierung vum Kontrakt (Äre Kont an Är Formulen), Är Zoustëmmung (Ofruff vun den E-Mail-Alerten, déi Dir all Moment zréckzéie kënnt) an eis gesetzlech Flichten (Rechnungen)."
     },
     "ai": {
       "h": "Kënschtlech Intelligenz",
-      "p": "Fir Är Dokumenter ze erstellen, ginn Äre Profil an d'Offer iwwer eng Serverfunktioun un de Modell Claude vun Anthropic geschéckt. Si déngen eleng dofir, Är Dokumenter ze erstellen, a ginn net benotzt, fir de Modell ze trainéieren."
+      "p": "Nëmme wann Dir eng KI-Funktioun benotzt, ginn Äre Profil an déi betraffen Offer un de Modell Claude vun Anthropic geschéckt (USA, Standardvertragsklauselen vun der EU-Kommissioun). Si déngen nëmme fir Äert Dokument ze maachen a ginn net benotzt, fir de Modell ze trainéieren."
+    },
+    "mail": {
+      "h": "E-Mail-Alerten (Optioun)",
+      "p": "Wann Dir Är Gmail- oder Outlook-Alerten ofrufft, ass den Zougang nëmmen zum Liesen, aus Ärem Browser an nëmme fir d’Zäit vum Ofruff. Nëmmen d’E-Maile vun Aarbechtssäite vun de leschten 14 Deeg gi gelies, fir d’Offeren erauszehuelen; nëmmen d’Offere ginn ofgespäichert."
+    },
+    "jobs": {
+      "h": "Sich no Offeren",
+      "p": "Fir d’Offere vum Dag ze fannen, ginn nëmme Beruffs-Sichwierder un de Service Jooble geschéckt, ni Ären Numm oder Äre CV."
+    },
+    "payment": {
+      "h": "Bezuelen",
+      "p": "D’Bezuelunge gi vu Stripe ofgewéckelt. Cap Emploi gesäit ni Är Bankkaart: mir kréien nëmmen de Status vun Ärer Formule an Är Rechnungen."
     },
     "where": {
       "h": "Hosting a Sécherheet",
-      "p": "Konten an Datebank ginn duerch Supabase an der Europäescher Unioun gehost. All Benotzer huet nëmmen Zougrëff op seng eegen Donnéeën, garantéiert duerch Sécherheetsreegelen um Niveau vun der Datebank."
+      "p": "Konten an Datebank: {database}. All Benotzer huet nëmmen Zougang zu sengen eegenen Donnéeën, garantéiert duerch Sécherheetsreegelen an der Datebank."
+    },
+    "retention": {
+      "h": "Dauer vun der Späicherung",
+      "p": "Är Donnéeë gi gehalen, soulaang Äre Kont existéiert, a geläscht, soubal en ewechgeholl gëtt. Rechnunge ginn 10 Joer opgehaalen, wéi d’Lëtzebuerger Gesetz et verlaangt."
     },
     "rights": {
       "h": "Är Rechter",
-      "p": "Vun Ärem Profil aus kënnt Dir all Är Donnéeën eroflueden oder Äre Kont läschen, wat all Är Donnéeën definitiv läscht."
+      "p": "Dir kënnt op Är Donnéeën zougräifen, se korrigéieren, eroflueden (an Ärem Profil), Iech enger Veraarbechtung widderleeën oder se läschen, andeems Dir Äre Kont läscht. Dir kënnt och eng Reklamatioun bei der CNPD maachen (cnpd.lu)."
+    },
+    "cookies": {
+      "h": "Cookien",
+      "p": "Keng Reklammscookien a keng Tracking-Tools. Nëmmen technesch Elementer ginn an Ärem Browser gehalen: Umeldungssessioun a gewielt Sprooch."
     },
     "contact": {
       "h": "Kontakt",
-      "p": "Fir all Fro iwwer Är Donnéeën oder fir Är Rechter geltend ze maachen, schreift eis:"
-    },
-    "updated": "Versioun vum 23. November 2026.",
-    "mail": {
-      "h": "E-Mail-Alerten (Optioun)",
-      "p": "Wann Dir Är Gmail- oder Outlook-Alerten ofrufft, ass den Zougrëff nëmmen zum Liesen, vun Ärem Browser aus a just fir d'Zäit vum Ofruff. Nëmmen d'E-Maile vu Jobsitte vun de leschte 14 Deeg ginn gelies an un d'KI geschéckt, fir d'Offeren erauszezéien; nëmmen d'Offere ginn opgehalen."
+      "p": "Fir all Fro zu Ären Donnéeën oder fir Är Rechter auszeüben, schreift eis:"
     }
   },
   "apply": {
@@ -698,7 +720,11 @@
       "count": "{n} vun {total}",
       "intro": "Kräizt d’Säiten un, wou Dir sichen wëllt. Nëmmen déi ugekräizten Säite ginn ënner „Postuléieren“ proposéiert. Äre Choix gëtt an Ärem Profil gespäichert.",
       "visit": "Säit kucken"
-    }
+    },
+    "collect": "Offere vum Dag sichen",
+    "collectHint": "Cap Emploi sicht nei Offeren zu Lëtzebuerg, déi zu Ärem Profil passen. Gratis, automatesch eemol am Dag.",
+    "collected": "{n} nei Offeren derbäigesat.",
+    "collectNone": "Am Moment keng nei Offeren. Probéiert muer nach eng Kéier oder setzt méi Beruffer an Ärem Profil derbäi."
   },
   "free": {
     "oppsOff": "Déi automatesch Bewäertung vun de Chancen benotzt d'KI, déi net aktivéiert ass. Füügt Är Offeren ënner „Kritt Offeren“ derbäi oder benotzt „Kandidéieren“.",
@@ -767,6 +793,86 @@
       "network": "Keng Verbindung mam Server. Kontrolléiert Äert Netz a probéiert nach eng Kéier.",
       "unauthorized": "Är Sessioun ass ofgelaf. Meldt Iech w.e.g. nei un.",
       "server_error": "Et ass e Feeler geschitt. Probéiert w.e.g. gläich nach eng Kéier."
+    },
+    "consent": "Ech akzeptéieren déi allgemeng Konditiounen a froen, datt Premium direkt ufänkt. Ech weess, datt bei enger Rétractatioun bannent 14 Deeg den Deel, deen ech scho benotzt hunn, geschëlt bleift.",
+    "consentErr": "Kräizt d’Këscht uewen un, fir weider bei d’Bezuelen ze goen.",
+    "billingOff": "D’Online-Bezuele mécht geschwënn op. Bis dohin ass d’Gratis-Formule disponibel."
+  },
+  "legal": {
+    "title": "Impressum",
+    "pending": "Aschreiwung amgaang",
+    "updated": "Versioun vum {date}.",
+    "editor": {
+      "h": "Editeur",
+      "p": "Cap Emploi Luxembourg gëtt vum {editor}, {address}, erausginn. Verantwortlech fir de Contenu: {editor}."
+    },
+    "company": {
+      "h": "Firma",
+      "p": "Firmennumm: {company}. Handelsregëster Lëtzebuerg (RCS): {rcs}. TVA: {vat}. Autorisatioun d’établissement: {permit}."
+    },
+    "host": {
+      "h": "Hosting",
+      "p": "Site gehost vun {host}. Konten an Datebank: {database}."
+    },
+    "content": {
+      "h": "Offeren an Inhalter vun Drëtten",
+      "p": "D’Aarbechtsoffere kommen vun de Patronen a vu Säite vun Drëtten. Cap Emploi garantéiert weder hir Richtegkeet nach hir Disponibilitéit an ass net verantwortlech fir d’Decisioune vun de Recruteuren."
+    },
+    "ip": {
+      "h": "Intellektuellt Eegentum",
+      "p": "Den Numm, de Logo, d’Texter an de Code vu Cap Emploi si geschützt. All Reproduktioun ouni schrëftlecht Accord ass verbueden. Är Dokumenter (CV, Bréiwer) bleiwen Är."
+    },
+    "contact": {
+      "h": "Kontakt",
+      "p": "Fir all Fro oder Reklamatioun:"
+    }
+  },
+  "terms": {
+    "title": "Allgemeng Notzungs- a Verkafskonditiounen",
+    "intro": "Dës Konditioune gëlle fir all Notzung vu Cap Emploi Luxembourg, gratis oder bezuelt. Wann Dir e Kont uleet, akzeptéiert Dir se.",
+    "service": {
+      "h": "1. De Service",
+      "p": "Cap Emploi ass en Assistent fir d’Aarbechtssich: Suivi vun de Kandidaturen, Offeren, ugepasste Bréiwer a CVen. En garantéiert net, datt Dir eng Aarbecht fannt. Ouni Är Aktioun gëtt ni eppes un e Patron geschéckt."
+    },
+    "account": {
+      "h": "2. Äre Kont",
+      "p": "Dir musst mindestens 16 Joer al sinn a richteg Informatioune ginn. Äert Passwuert ass perséinlech: Dir sidd verantwortlech fir dat, wat mat Ärem Kont gemaach gëtt."
+    },
+    "plans": {
+      "h": "3. Formulen a Präisser",
+      "p": "Gratis: {free} KI-Dossieren de Mount. Premium: {monthly} de Mount. Pass 3 Méint: {pass}, eemol bezuelen. Präisser an Euro, TVA abegraff, op der Säit Tariffer ugewisen. Et gëllt de Präis vum Dag vum Kaf."
+    },
+    "payment": {
+      "h": "4. Bezuelen, Verlängerung a Kënnegung",
+      "p": "D’Bezuele gëtt vu Stripe geséchert. Premium verlängert sech all Mount, bis Dir kënnegt, wat Dir all Moment ënner „Mäin Abonnement geréieren“ maache kënnt: et bleift aktiv bis zum Enn vum bezuelte Mount. De Pass 3 Méint verlängert sech ni."
+    },
+    "withdrawal": {
+      "h": "5. Rétractatiounsrecht",
+      "p": "Dir hutt 14 Deeg nom Kaf, fir Iech ouni Grond zréckzezéien, andeems Dir eis schreift. Well Dir frot, datt Premium direkt ufänkt, bleift den Deel, deen Dir scho benotzt hutt, geschëlt; de Rescht kritt Dir bannent 14 Deeg zréck."
+    },
+    "ai": {
+      "h": "6. Dokumenter vun der KI",
+      "p": "D’Bréiwer, d’CVen an d’Analyse ginn aus Ären Informatioune gemaach. Liest se ëmmer nach eemol duerch, ier Dir se schéckt: Dir bleift verantwortlech fir hiren Inhalt. Loosst keng falsch Informatiounen dran."
+    },
+    "duties": {
+      "h": "7. Är Engagementer",
+      "p": "Dir benotzt Cap Emploi fir Är eege Aarbechtssich, ouni illegal Notzung, ouni de Service ze automatiséieren an ouni ze probéieren, op Donnéeë vun anere Leit zouzegräifen."
+    },
+    "liability": {
+      "h": "8. Verantwortung",
+      "p": "Mir maachen eist Bescht, datt de Service disponibel an zouverlässeg ass, kënnen et awer net ëmmer garantéieren. Mir sinn net verantwortlech fir Offere vun Drëtten oder fir d’Decisioune vun de Patronen."
+    },
+    "end": {
+      "h": "9. Enn vum Kontrakt",
+      "p": "Dir kënnt Äre Kont all Moment an Ärem Profil läschen: all Är Donnéeë ginn ewechgeholl an en Abonnement, deen nach leeft, gëtt gekënnegt. Bei Mëssbrauch kënne mir e Kont suspendéieren, nodeems mir Iech gewarnt hunn."
+    },
+    "law": {
+      "h": "10. Applicabelt Recht a Sträitfäll",
+      "p": "Dës Konditioune falen ënner d’Lëtzebuerger Recht. Bei engem Sträit schreift eis w.e.g. als éischt. Dir kënnt Iech och gratis un de Service national du Médiateur de la consommation wenden (mediateurconsommation.lu). D’Schutzreegele vun Ärem Wunnland gëllen trotzdeem."
+    },
+    "contact": {
+      "h": "Kontakt",
+      "p": "Fir eng Fro, eng Rétractatioun oder eng Reklamatioun:"
     }
   }
 }

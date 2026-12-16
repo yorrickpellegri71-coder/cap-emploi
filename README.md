@@ -24,7 +24,13 @@ Même socle que GeoMarket Live : React 19 + TypeScript + Vite, publié sur GitHu
 
 Sans IA, l’application fonctionne entièrement à 0 € : comptes, profil (rempli à la main, texte du CV importé depuis un .docx ou un .txt), pipeline, relances, semaine, messages, Postuler (cible créée à partir de la saisie, dossier modèle construit à partir du profil, sans rien inventer, export Word et PDF), Offres reçues (ajout manuel, liste de vérification), historiques et export Excel.
 
-L’IA (analyse de CV et d’offres, fiche entreprise, dossier sur mesure, opportunités notées, relevé des alertes e-mail) s’active avec `VITE_AI_ENABLED=true` et le secret `CAP_ANTHROPIC_API_KEY` de la fonction serveur. L’API Claude est facturée à l’usage par Anthropic.
+L’IA (analyse de CV et d’offres, fiche entreprise, dossier sur mesure, opportunités notées, relevé des alertes e-mail) s’active **sans toucher au code** : il suffit de poser le secret `CAP_ANTHROPIC_API_KEY` sur la fonction serveur. Le site lit l’action `status` de la fonction `cap-emploi-ai` à chaque visite et allume les fonctions disponibles (`VITE_AI_ENABLED=true` force encore l’IA). L’API Claude est facturée à l’usage par Anthropic.
+
+Même principe pour :
+- la **collecte gratuite des offres du jour, sans IA** : secret `CAP_JOOBLE_API_KEY` (clé gratuite à demander sur jooble.org/api/about). Bouton « Chercher les offres du jour » dans « Offres reçues », et tâche quotidienne (`supabase/cron/daily.sql`) qui, sans clé Claude, se contente de collecter les offres ;
+- le **paiement** : `CAP_STRIPE_SECRET_KEY` et `CAP_STRIPE_WEBHOOK_SECRET` (fonction `cap-emploi-billing`).
+
+Pages juridiques : `/mentions-legales`, `/conditions` (CGU/CGV), `/confidentialite` (RGPD), en 5 langues. L’identité de l’éditeur (société, RCS, TVA, autorisation d’établissement) se complète dans `src/lib/legal.ts`.
 
 Hébergement gratuit : GitHub Pages et un projet Supabase sur le plan gratuit (500 Mo de base, mis en pause après 7 jours sans activité, relancé d’un clic).
 

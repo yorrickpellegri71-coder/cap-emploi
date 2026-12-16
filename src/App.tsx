@@ -1,9 +1,13 @@
+import { useEffect } from 'react';
 import { Link, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { Brand, Empty, ErrorState, Loading } from './components/ui';
 import { useI18n } from './i18n';
+import { refreshFeatures, useFeatures } from './lib/ai';
+import { fetchFeatureStatus } from './lib/api';
 import { useSession } from './lib/session';
-import { ForgotPassword, Login, NewPassword, Privacy, Signup } from './pages/Auth';
+import { ForgotPassword, Login, NewPassword, Signup } from './pages/Auth';
+import { LegalNotice, Privacy, Terms } from './pages/Legal';
 import { Apply } from './pages/Apply';
 import { Messages } from './pages/Messages';
 import { Onboarding } from './pages/Onboarding';
@@ -72,6 +76,9 @@ function NotFound() {
 }
 
 export function App() {
+  // Fonctions activées sur le serveur : l'interface se met à jour dès la réponse.
+  useFeatures();
+  useEffect(() => { void refreshFeatures(fetchFeatureStatus); }, []);
   return (
     <Routes>
       <Route element={<PublicOnly />}>
@@ -81,6 +88,8 @@ export function App() {
       </Route>
       <Route path="/nouveau-mot-de-passe" element={<NewPassword />} />
       <Route path="/confidentialite" element={<Privacy />} />
+      <Route path="/conditions" element={<Terms />} />
+      <Route path="/mentions-legales" element={<LegalNotice />} />
       <Route path="/tarifs" element={<Pricing />} />
       <Route element={<Protected />}>
         <Route element={<Onboarded want={false} />}>

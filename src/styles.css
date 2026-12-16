@@ -329,3 +329,6 @@ input[type="range"] { width: 100%; accent-color: var(--brand-2); }
   .plan-grid { grid-template-columns: 1fr; }
   .plan-choice { grid-template-columns: 1fr; }
 }
+
+/* Liens juridiques en bas des pages publiques */
+.legal-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }

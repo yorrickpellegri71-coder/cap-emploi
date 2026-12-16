@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Brand, LangSwitch, Notice, errorMessage } from '../components/ui';
 import { useI18n } from '../i18n';
+import { useFeatures } from '../lib/ai';
 import { AiError, openBillingPortal, startCheckout } from '../lib/api';
 import { FREE_DOCS, PLANS, PRICE_EUR, isPlanId, isPremium, premiumEnd, type PlanId } from '../lib/plans';
 import { useSession } from '../lib/session';
+import { LegalLinks } from './Legal';
 
 const ERR_CODES = ['billing_disabled', 'already_subscribed', 'no_customer', 'billing_unavailable', 'network', 'unauthorized'];
 const errKey = (e: AiError) => `pricing.err.${ERR_CODES.includes(e.code) ? e.code : 'server_error'}`;
@@ -25,6 +27,9 @@ export function Pricing() {
   const wanted = params.get('formule');
   const [busy, setBusy] = useState<PlanId | 'portal' | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Accord exprès exigé avant un paiement : CGV et début immédiat du service (droit de rétractation).
+  const [consent, setConsent] = useState(false);
+  const { billing } = useFeatures();
   const premium = profile ? isPremium(profile) : false;
   const end = profile ? premiumEnd(profile) : null;
   const subscribed = ['active', 'trialing', 'past_due'].includes(profile?.subscription_status ?? '');
@@ -43,6 +48,7 @@ export function Pricing() {
     setError(null);
     if (!session) { navigate(`/inscription?formule=${plan}`); return; }
     if (plan === 'free') { navigate('/'); return; }
+    if (!consent) { setError(t('pricing.consentErr')); return; }
     setBusy(plan);
     try {
       await startCheckout(plan, lang);
@@ -83,6 +89,7 @@ export function Pricing() {
         ? <Notice tone="ok"><strong>{t('pricing.thanks')}</strong> {end ? t('pricing.activeUntil', { date: date(end) }) : ''}</Notice>
         : <Notice tone="info">{t('pricing.pending')}</Notice>)}
       {paid === 'annule' && <Notice tone="warn">{t('pricing.canceled')}</Notice>}
+      {session && billing === false && <Notice tone="info">{t('pricing.billingOff')}</Notice>}
       {error && <Notice tone="error">{error}</Notice>}
       {session && premium && paid !== 'ok' && (
         <Notice tone="ok">{end ? t('pricing.activeUntil', { date: date(end) }) : t('pricing.activeGift')}</Notice>
@@ -112,10 +119,18 @@ export function Pricing() {
         })}
       </div>
 
+      {session && (
+        <label className="check">
+          <input type="checkbox" checked={consent} onChange={(e) => { setConsent(e.target.checked); setError(null); }} />
+          <span className="small">{t('pricing.consent')} <Link to="/conditions" target="_blank">{t('nav.terms')}</Link></span>
+        </label>
+      )}
+
       {session && profile?.stripe_customer_id && (
         <div><button type="button" className="link-btn" disabled={!!busy} onClick={() => void portal()}>{t('pricing.manage')}</button></div>
       )}
-      <p className="xs muted">{t('pricing.legal')} <Link to="/confidentialite">{t('nav.privacy')}</Link></p>
+      <p className="xs muted">{t('pricing.legal')}</p>
+      <LegalLinks />
     </div>
   );
 }

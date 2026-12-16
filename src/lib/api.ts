@@ -240,6 +240,18 @@ async function callAi<T>(body: Record<string, unknown>): Promise<T> {
   return data as T;
 }
 
+/** Fonctions disponibles sur le serveur (IA, collecte d'offres, paiement), sans session. */
+export async function fetchFeatureStatus(): Promise<{ ai?: boolean; jobs?: boolean; billing?: boolean }> {
+  const { data, error } = await supabase.functions.invoke('cap-emploi-ai', { body: { action: 'status' } });
+  if (error) throw error;
+  return (data ?? {}) as { ai?: boolean; jobs?: boolean; billing?: boolean };
+}
+
+/** Collecte gratuite (sans IA) des offres du jour selon le profil ; elles arrivent dans « Offres reçues ». */
+export async function collectOffers(): Promise<{ inserted: number }> {
+  return callAi<{ inserted: number }>({ action: 'collect_offers' });
+}
+
 // ───────────── Abonnements (Stripe) ─────────────
 
 async function callBilling<T>(body: Record<string, unknown>): Promise<T> {

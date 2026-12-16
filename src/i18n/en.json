@@ -37,7 +37,9 @@
     "offers": "Received offers",
     "offersShort": "Offers",
     "pricing": "Pricing",
-    "premium": "My subscription"
+    "premium": "My subscription",
+    "legal": "Legal notice",
+    "terms": "Terms and conditions"
   },
   "errors": {
     "network": "Cannot reach the server. Check your connection and try again.",
@@ -82,7 +84,7 @@
     "pwdHint": "At least 8 characters.",
     "confirmPwd": "Confirm password",
     "forgot": "Forgot your password?",
-    "consent": "I agree that my data is processed to run Cap Emploi Luxembourg, as described in the",
+    "consent": "I accept the terms and conditions and the processing of my data to run Cap Emploi Luxembourg:",
     "loginCta": "Sign in",
     "signupCta": "Create my account",
     "haveAccount": "Already have an account?",
@@ -347,34 +349,54 @@
   },
   "privacy": {
     "title": "Privacy policy",
+    "intro": "This page explains which data Cap Emploi uses, why, and how to exercise your rights (GDPR).",
     "who": {
-      "h": "Controller",
-      "p": "Cap Emploi Luxembourg is published by Yorrick Pellegri, Luxembourg. This is a launch version, to be reviewed before opening to the public."
+      "h": "Data controller",
+      "p": "{editor}, {address}, publisher of Cap Emploi Luxembourg."
     },
     "data": {
       "h": "Data processed",
-      "p": "Email address, encrypted password, candidate profile and CV, targets and notes, weekly counters and generated documents. They are used only to run your space."
+      "p": "Email address, encrypted password, candidate profile and CV, targets and notes, applications, received job ads, generated documents and usage counters. They are used only to run your workspace."
+    },
+    "basis": {
+      "h": "Legal bases",
+      "p": "Performance of the contract (your account and plans), your consent (reading email alerts, which you can withdraw at any time) and our legal obligations (invoices)."
     },
     "ai": {
       "h": "Artificial intelligence",
-      "p": "To produce your documents, your profile and the job ad are sent to Anthropic’s Claude model through a server function. They are only used to produce your documents and are not used to train the model."
+      "p": "Only when you use an AI feature, your profile and the job ad concerned are sent to Anthropic’s Claude model (United States, European Commission standard contractual clauses). They are used only to produce your document and are not used to train the model."
+    },
+    "mail": {
+      "h": "Email alerts (optional)",
+      "p": "If you read your Gmail or Outlook alerts, access is read-only, from your browser and only for the time of the import. Only job-site emails from the last 14 days are read to extract the ads; only the ads are kept."
+    },
+    "jobs": {
+      "h": "Job search",
+      "p": "To find today’s ads, only job keywords are sent to the Jooble service, never your name or your CV."
+    },
+    "payment": {
+      "h": "Payment",
+      "p": "Payments are processed by Stripe. Cap Emploi never sees your bank card: we only receive the status of your plan and your invoices."
     },
     "where": {
       "h": "Hosting and security",
-      "p": "Accounts and database are hosted by Supabase in the European Union. Each user can only access their own data, enforced by database-level security rules."
+      "p": "Accounts and database: {database}. Each user can only access their own data, enforced by security rules in the database."
+    },
+    "retention": {
+      "h": "Retention period",
+      "p": "Your data is kept as long as your account exists and erased as soon as it is deleted. Invoices are kept for 10 years, as required by Luxembourg law."
     },
     "rights": {
       "h": "Your rights",
-      "p": "From your profile you can download all your data or delete your account, which permanently erases all of your data."
+      "p": "You can access your data, correct it, download it (from your profile), object to processing or erase it by deleting your account. You can also lodge a complaint with the CNPD (cnpd.lu)."
+    },
+    "cookies": {
+      "h": "Cookies",
+      "p": "No advertising cookies or tracking tools. Only technical items are kept in your browser: login session and chosen language."
     },
     "contact": {
       "h": "Contact",
       "p": "For any question about your data or to exercise your rights, write to us:"
-    },
-    "updated": "Version of 23 November 2026.",
-    "mail": {
-      "h": "Email alerts (optional)",
-      "p": "If you check your Gmail or Outlook alerts, access is read-only, from your browser and only while checking. Only emails from job sites over the last 14 days are read and sent to the AI to extract the offers; only the offers are kept."
     }
   },
   "apply": {
@@ -698,7 +720,11 @@
       "count": "{n} of {total}",
       "intro": "Tick the sites you want to search. Only ticked sites are offered in “Apply”. Your choice is saved in your profile.",
       "visit": "visit"
-    }
+    },
+    "collect": "Find today’s job ads",
+    "collectHint": "Cap Emploi looks for new job ads in Luxembourg that match your profile. Free, automatically once a day.",
+    "collected": "{n} new job ads added.",
+    "collectNone": "No new job ads for now. Try again tomorrow or add more fields in your profile."
   },
   "free": {
     "oppsOff": "Automatic scoring of opportunities uses AI, which is not enabled. Add your offers in “Received offers” or use “Apply”.",
@@ -767,6 +793,86 @@
       "network": "Cannot reach the server. Check your connection and try again.",
       "unauthorized": "Your session has expired. Please sign in again.",
       "server_error": "Something went wrong. Please try again shortly."
+    },
+    "consent": "I accept the terms and conditions and ask for Premium to start straight away. I understand that if I withdraw within 14 days, the part already used remains due.",
+    "consentErr": "Tick the box above to continue to payment.",
+    "billingOff": "Online payment opens soon. In the meantime, the Free plan is available."
+  },
+  "legal": {
+    "title": "Legal notice",
+    "pending": "registration in progress",
+    "updated": "Version of {date}.",
+    "editor": {
+      "h": "Publisher",
+      "p": "Cap Emploi Luxembourg is published by {editor}, {address}. Publication director: {editor}."
+    },
+    "company": {
+      "h": "Company",
+      "p": "Company name: {company}. Luxembourg Trade Register (RCS): {rcs}. VAT: {vat}. Business permit: {permit}."
+    },
+    "host": {
+      "h": "Hosting",
+      "p": "Website hosted by {host}. Accounts and database: {database}."
+    },
+    "content": {
+      "h": "Job ads and third-party content",
+      "p": "Job ads come from employers and third-party sites. Cap Emploi does not guarantee that they are accurate or still open, and is not responsible for recruiters’ decisions."
+    },
+    "ip": {
+      "h": "Intellectual property",
+      "p": "The Cap Emploi name, logo, texts and code are protected. Any reproduction without written consent is prohibited. Your documents (CVs, letters) remain yours."
+    },
+    "contact": {
+      "h": "Contact",
+      "p": "For any question or complaint:"
+    }
+  },
+  "terms": {
+    "title": "Terms of use and sale",
+    "intro": "These terms apply to any use of Cap Emploi Luxembourg, free or paid. By creating an account, you accept them.",
+    "service": {
+      "h": "1. The service",
+      "p": "Cap Emploi is a job-search assistant: application tracking, job ads, tailored letters and CVs. It does not guarantee that you will find a job. Nothing is ever sent to an employer without your action."
+    },
+    "account": {
+      "h": "2. Your account",
+      "p": "You must be at least 16 and give accurate information. Your password is personal: you are responsible for what is done with your account."
+    },
+    "plans": {
+      "h": "3. Plans and prices",
+      "p": "Free: {free} AI packs per month. Premium: {monthly} per month. 3-month Pass: {pass}, one-off payment. Prices in euros, VAT included, shown on the Pricing page. The price you pay is the one in force on the day of purchase."
+    },
+    "payment": {
+      "h": "4. Payment, renewal and cancellation",
+      "p": "Payment is secured by Stripe. Premium renews every month until you cancel, which you can do at any time from “Manage my subscription”: it stays active until the end of the paid month. The 3-month Pass never renews."
+    },
+    "withdrawal": {
+      "h": "5. Right of withdrawal",
+      "p": "You have 14 days after purchase to withdraw, without giving a reason, by writing to us. Because you ask for Premium to start straight away, the part already used remains due and the rest is refunded within 14 days."
+    },
+    "ai": {
+      "h": "6. AI-generated documents",
+      "p": "Letters, CVs and analyses are prepared from your information. Always reread them before sending: you remain responsible for their content. Leave no inaccurate information in them."
+    },
+    "duties": {
+      "h": "7. Your commitments",
+      "p": "You use Cap Emploi for your own job search, with no illegal use, no automation of the service and no attempt to access other people’s data."
+    },
+    "liability": {
+      "h": "8. Liability",
+      "p": "We do our best to keep the service available and reliable, but cannot guarantee it at all times. We are not responsible for third-party job ads or employers’ decisions."
+    },
+    "end": {
+      "h": "9. End of the contract",
+      "p": "You can delete your account at any time from your profile: all your data is erased and any running subscription is cancelled. We may suspend an account in case of abuse, after warning you."
+    },
+    "law": {
+      "h": "10. Applicable law and disputes",
+      "p": "These terms are governed by Luxembourg law. In case of dispute, please write to us first. You can also contact the national Consumer Mediation Service free of charge (mediateurconsommation.lu). The protective rules of your country of residence still apply."
+    },
+    "contact": {
+      "h": "Contact",
+      "p": "For a question, a withdrawal or a complaint:"
     }
   }
 }

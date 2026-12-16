@@ -37,7 +37,9 @@
     "offers": "Erhaltene Angebote",
     "offersShort": "Angebote",
     "pricing": "Preise",
-    "premium": "Mein Abo"
+    "premium": "Mein Abo",
+    "legal": "Impressum",
+    "terms": "AGB"
   },
   "errors": {
     "network": "Keine Verbindung zum Server. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
@@ -82,7 +84,7 @@
     "pwdHint": "Mindestens 8 Zeichen.",
     "confirmPwd": "Passwort bestätigen",
     "forgot": "Passwort vergessen?",
-    "consent": "Ich bin einverstanden, dass meine Daten für den Betrieb von Cap Emploi Luxembourg verarbeitet werden, gemäß der",
+    "consent": "Ich akzeptiere die AGB und die Verarbeitung meiner Daten für den Betrieb von Cap Emploi Luxembourg:",
     "loginCta": "Anmelden",
     "signupCta": "Konto erstellen",
     "haveAccount": "Bereits ein Konto?",
@@ -347,34 +349,54 @@
   },
   "privacy": {
     "title": "Datenschutzerklärung",
+    "intro": "Diese Seite erklärt, welche Daten Cap Emploi verwendet, warum, und wie Sie Ihre Rechte ausüben (DSGVO).",
     "who": {
       "h": "Verantwortlicher",
-      "p": "Cap Emploi Luxembourg wird von Yorrick Pellegri, Luxemburg, herausgegeben. Dies ist eine Startversion, die vor der öffentlichen Freigabe geprüft werden muss."
+      "p": "{editor}, {address}, Herausgeber von Cap Emploi Luxembourg."
     },
     "data": {
       "h": "Verarbeitete Daten",
-      "p": "E-Mail-Adresse, verschlüsseltes Passwort, Bewerberprofil und Lebenslauf, Ziele und Notizen, Wochenzähler und erstellte Dokumente. Sie dienen ausschließlich dem Betrieb Ihres Bereichs."
+      "p": "E-Mail-Adresse, verschlüsseltes Passwort, Kandidatenprofil und Lebenslauf, Ziele und Notizen, Bewerbungen, erhaltene Stellenanzeigen, erstellte Dokumente und Nutzungszähler. Sie dienen nur dem Betrieb Ihres Bereichs."
+    },
+    "basis": {
+      "h": "Rechtsgrundlagen",
+      "p": "Vertragserfüllung (Ihr Konto und Ihre Tarife), Ihre Einwilligung (Abruf von E-Mail-Alerts, jederzeit widerrufbar) und unsere gesetzlichen Pflichten (Rechnungen)."
     },
     "ai": {
       "h": "Künstliche Intelligenz",
-      "p": "Zur Erstellung Ihrer Unterlagen werden Ihr Profil und die Anzeige über eine Serverfunktion an das Modell Claude von Anthropic übermittelt. Sie dienen nur zur Erstellung Ihrer Unterlagen und werden nicht zum Training des Modells verwendet."
+      "p": "Nur wenn Sie eine KI-Funktion nutzen, werden Ihr Profil und die betreffende Anzeige an das Modell Claude von Anthropic übermittelt (USA, Standardvertragsklauseln der EU-Kommission). Sie dienen nur zur Erstellung Ihres Dokuments und werden nicht zum Training des Modells verwendet."
+    },
+    "mail": {
+      "h": "E-Mail-Alerts (optional)",
+      "p": "Wenn Sie Ihre Gmail- oder Outlook-Alerts abrufen, erfolgt der Zugriff nur lesend, aus Ihrem Browser und nur für die Dauer des Abrufs. Nur E-Mails von Jobportalen der letzten 14 Tage werden gelesen, um die Anzeigen zu entnehmen; nur die Anzeigen werden gespeichert."
+    },
+    "jobs": {
+      "h": "Stellensuche",
+      "p": "Um die Anzeigen des Tages zu finden, werden nur Berufs-Suchbegriffe an den Dienst Jooble gesendet, nie Ihr Name oder Ihr Lebenslauf."
+    },
+    "payment": {
+      "h": "Zahlung",
+      "p": "Zahlungen werden von Stripe abgewickelt. Cap Emploi sieht Ihre Bankkarte nie: Wir erhalten nur den Status Ihres Tarifs und Ihre Rechnungen."
     },
     "where": {
       "h": "Hosting und Sicherheit",
-      "p": "Konten und Datenbank werden von Supabase in der Europäischen Union gehostet. Jede Person sieht nur ihre eigenen Daten, abgesichert durch Sicherheitsregeln auf Datenbankebene."
+      "p": "Konten und Datenbank: {database}. Jeder Nutzer hat nur Zugriff auf seine eigenen Daten, abgesichert durch Sicherheitsregeln in der Datenbank."
+    },
+    "retention": {
+      "h": "Speicherdauer",
+      "p": "Ihre Daten werden gespeichert, solange Ihr Konto besteht, und bei dessen Löschung gelöscht. Rechnungen werden 10 Jahre aufbewahrt, wie es das luxemburgische Recht verlangt."
     },
     "rights": {
       "h": "Ihre Rechte",
-      "p": "In Ihrem Profil können Sie alle Ihre Daten herunterladen oder Ihr Konto löschen, wodurch alle Ihre Daten endgültig gelöscht werden."
+      "p": "Sie können Ihre Daten einsehen, berichtigen, herunterladen (in Ihrem Profil), einer Verarbeitung widersprechen oder sie durch Löschen Ihres Kontos löschen. Sie können auch Beschwerde bei der CNPD einlegen (cnpd.lu)."
+    },
+    "cookies": {
+      "h": "Cookies",
+      "p": "Keine Werbe-Cookies und keine Tracking-Tools. In Ihrem Browser werden nur technische Elemente gespeichert: Anmeldesitzung und gewählte Sprache."
     },
     "contact": {
       "h": "Kontakt",
-      "p": "Bei Fragen zu Ihren Daten oder zur Ausübung Ihrer Rechte schreiben Sie uns:"
-    },
-    "updated": "Fassung vom 23. November 2026.",
-    "mail": {
-      "h": "E-Mail-Benachrichtigungen (optional)",
-      "p": "Wenn Sie Ihre Gmail- oder Outlook-Benachrichtigungen abrufen, erfolgt der Zugriff nur lesend, über Ihren Browser und nur während des Abrufs. Nur E-Mails von Jobportalen der letzten 14 Tage werden gelesen und der KI übermittelt, um die Angebote zu extrahieren; nur die Angebote werden gespeichert."
+      "p": "Für Fragen zu Ihren Daten oder zur Ausübung Ihrer Rechte schreiben Sie uns:"
     }
   },
   "apply": {
@@ -698,7 +720,11 @@
       "count": "{n} von {total}",
       "intro": "Haken Sie die Seiten an, auf denen Sie suchen möchten. Nur angehakte Seiten erscheinen unter „Bewerben“. Ihre Auswahl wird in Ihrem Profil gespeichert.",
       "visit": "Website"
-    }
+    },
+    "collect": "Stellenanzeigen des Tages suchen",
+    "collectHint": "Cap Emploi sucht neue Stellenanzeigen in Luxemburg passend zu Ihrem Profil. Kostenlos, automatisch einmal täglich.",
+    "collected": "{n} neue Stellenanzeigen hinzugefügt.",
+    "collectNone": "Im Moment keine neuen Anzeigen. Versuchen Sie es morgen erneut oder ergänzen Sie Ihre Berufsfelder im Profil."
   },
   "free": {
     "oppsOff": "Die automatische Bewertung von Chancen nutzt KI, die nicht aktiviert ist. Erfassen Sie Ihre Angebote unter „Erhaltene Angebote“ oder nutzen Sie „Bewerben“.",
@@ -767,6 +793,86 @@
       "network": "Keine Verbindung zum Server. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
       "unauthorized": "Ihre Sitzung ist abgelaufen. Bitte melden Sie sich erneut an.",
       "server_error": "Ein Fehler ist aufgetreten. Bitte gleich erneut versuchen."
+    },
+    "consent": "Ich akzeptiere die AGB und verlange, dass Premium sofort beginnt. Mir ist bewusst, dass bei einem Widerruf innerhalb von 14 Tagen der bereits genutzte Anteil geschuldet bleibt.",
+    "consentErr": "Kreuzen Sie das Feld oben an, um zur Zahlung zu gelangen.",
+    "billingOff": "Die Online-Zahlung startet bald. Bis dahin steht der kostenlose Tarif zur Verfügung."
+  },
+  "legal": {
+    "title": "Impressum",
+    "pending": "Eintragung in Bearbeitung",
+    "updated": "Fassung vom {date}.",
+    "editor": {
+      "h": "Herausgeber",
+      "p": "Cap Emploi Luxembourg wird herausgegeben von {editor}, {address}. Verantwortlich für den Inhalt: {editor}."
+    },
+    "company": {
+      "h": "Unternehmen",
+      "p": "Firma: {company}. Handelsregister Luxemburg (RCS): {rcs}. USt-IdNr.: {vat}. Niederlassungsgenehmigung: {permit}."
+    },
+    "host": {
+      "h": "Hosting",
+      "p": "Website gehostet von {host}. Konten und Datenbank: {database}."
+    },
+    "content": {
+      "h": "Stellenanzeigen und Inhalte Dritter",
+      "p": "Stellenanzeigen stammen von Arbeitgebern und Websites Dritter. Cap Emploi garantiert weder ihre Richtigkeit noch ihre Verfügbarkeit und ist nicht für Entscheidungen von Personalverantwortlichen verantwortlich."
+    },
+    "ip": {
+      "h": "Geistiges Eigentum",
+      "p": "Name, Logo, Texte und Code von Cap Emploi sind geschützt. Jede Vervielfältigung ohne schriftliche Zustimmung ist untersagt. Ihre Dokumente (Lebensläufe, Anschreiben) gehören Ihnen."
+    },
+    "contact": {
+      "h": "Kontakt",
+      "p": "Für Fragen oder Beschwerden:"
+    }
+  },
+  "terms": {
+    "title": "Allgemeine Nutzungs- und Verkaufsbedingungen",
+    "intro": "Diese Bedingungen gelten für jede Nutzung von Cap Emploi Luxembourg, kostenlos oder kostenpflichtig. Mit der Kontoerstellung akzeptieren Sie sie.",
+    "service": {
+      "h": "1. Der Dienst",
+      "p": "Cap Emploi ist ein Assistent für die Stellensuche: Bewerbungsverwaltung, Stellenanzeigen, angepasste Anschreiben und Lebensläufe. Eine Anstellung wird nicht garantiert. Ohne Ihr Zutun wird nie etwas an einen Arbeitgeber gesendet."
+    },
+    "account": {
+      "h": "2. Ihr Konto",
+      "p": "Sie müssen mindestens 16 Jahre alt sein und korrekte Angaben machen. Ihr Passwort ist persönlich: Sie sind für die Nutzung Ihres Kontos verantwortlich."
+    },
+    "plans": {
+      "h": "3. Tarife und Preise",
+      "p": "Kostenlos: {free} KI-Bewerbungsmappen pro Monat. Premium: {monthly} pro Monat. 3-Monats-Pass: {pass}, einmalige Zahlung. Preise in Euro inkl. MwSt., auf der Seite Preise angegeben. Es gilt der Preis am Tag des Kaufs."
+    },
+    "payment": {
+      "h": "4. Zahlung, Verlängerung und Kündigung",
+      "p": "Die Zahlung wird durch Stripe gesichert. Premium verlängert sich monatlich bis zu Ihrer Kündigung, die jederzeit unter „Mein Abonnement verwalten“ möglich ist: Es bleibt bis zum Ende des bezahlten Monats aktiv. Der 3-Monats-Pass verlängert sich nie."
+    },
+    "withdrawal": {
+      "h": "5. Widerrufsrecht",
+      "p": "Sie können innerhalb von 14 Tagen nach dem Kauf ohne Angabe von Gründen schriftlich widerrufen. Da Sie verlangen, dass Premium sofort beginnt, bleibt der bereits genutzte Anteil geschuldet; der Rest wird innerhalb von 14 Tagen erstattet."
+    },
+    "ai": {
+      "h": "6. Von der KI erstellte Dokumente",
+      "p": "Anschreiben, Lebensläufe und Analysen werden aus Ihren Angaben erstellt. Lesen Sie sie vor dem Versand immer durch: Sie bleiben für ihren Inhalt verantwortlich. Lassen Sie keine falschen Angaben stehen."
+    },
+    "duties": {
+      "h": "7. Ihre Pflichten",
+      "p": "Sie nutzen Cap Emploi für Ihre eigene Stellensuche, ohne rechtswidrige Nutzung, ohne den Dienst zu automatisieren und ohne zu versuchen, auf Daten anderer Personen zuzugreifen."
+    },
+    "liability": {
+      "h": "8. Haftung",
+      "p": "Wir bemühen uns, den Dienst verfügbar und zuverlässig zu halten, können dies aber nicht jederzeit garantieren. Wir haften nicht für Stellenanzeigen Dritter oder Entscheidungen von Arbeitgebern."
+    },
+    "end": {
+      "h": "9. Vertragsende",
+      "p": "Sie können Ihr Konto jederzeit in Ihrem Profil löschen: Alle Ihre Daten werden gelöscht und ein laufendes Abonnement wird gekündigt. Bei Missbrauch können wir ein Konto nach vorheriger Warnung sperren."
+    },
+    "law": {
+      "h": "10. Anwendbares Recht und Streitigkeiten",
+      "p": "Es gilt luxemburgisches Recht. Bei Streitigkeiten schreiben Sie uns bitte zuerst. Sie können sich auch kostenlos an den nationalen Verbraucherschlichtungsdienst wenden (mediateurconsommation.lu). Die Schutzvorschriften Ihres Wohnsitzlandes bleiben anwendbar."
+    },
+    "contact": {
+      "h": "Kontakt",
+      "p": "Für Fragen, einen Widerruf oder eine Beschwerde:"
     }
   }
 }

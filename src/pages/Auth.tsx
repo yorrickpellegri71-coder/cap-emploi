@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Brand, LangSwitch, Notice, PasswordInput, errorMessage } from '../components/ui';
 import { useI18n, type TFn } from '../i18n';
+import { LegalLinks } from './Legal';
 import { FREE_DOCS, PLANS, PRICE_EUR, isPlanId, rememberWantedPlan, type PlanId } from '../lib/plans';
 import { useSession } from '../lib/session';
 import { supabase } from '../lib/supabase';
@@ -26,7 +27,7 @@ function AuthFrame({ children, wide = false }: { children: React.ReactNode; wide
       <div className={wide ? 'auth auth-wide' : 'auth'}>
         <div className="row-between"><Brand to="/connexion" /><LangSwitch /></div>
         {children}
-        <p className="xs muted"><Link to="/confidentialite">{t('nav.privacy')}</Link></p>
+        <LegalLinks />
       </div>
     </div>
   );
@@ -133,7 +134,7 @@ function AuthPage({ mode }: { mode: 'login' | 'signup' }) {
             <div className="field">
               <label className="check">
                 <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} aria-invalid={touched && !!consentErr} />
-                <span>{t('auth.consent')} <Link to="/confidentialite" target="_blank">{t('nav.privacy')}</Link></span>
+                <span>{t('auth.consent')} <Link to="/conditions" target="_blank">{t('nav.terms')}</Link> · <Link to="/confidentialite" target="_blank">{t('nav.privacy')}</Link></span>
               </label>
               {touched && consentErr && <span className="err">{consentErr}</span>}
             </div>
@@ -259,28 +260,6 @@ export function NewPassword() {
     </form>
   );
   return <AuthFrame>{body}</AuthFrame>;
-}
-
-/** Adresse de contact affichée sur la page Confidentialité (demande de Yorrick, 2026-11-23). */
-const CONTACT_EMAIL = 'yorrickpellegri71@gmail.com';
-
-export function Privacy() {
-  const { t } = useI18n();
-  const { session } = useSession();
-  return (
-    <div className="page page-narrow stack-lg">
-      <Brand to={session ? '/' : '/connexion'} />
-      <h1 className="h1">{t('privacy.title')}</h1>
-      {['who', 'data', 'ai', 'mail', 'where', 'rights', 'contact'].map((k) => (
-        <section key={k} className="stack">
-          <h2 className="h2">{t(`privacy.${k}.h`)}</h2>
-          <p>{t(`privacy.${k}.p`)}</p>
-          {k === 'contact' && <p><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>}
-        </section>
-      ))}
-      <p className="xs muted">{t('privacy.updated')}</p>
-    </div>
-  );
 }
 
 export const Login = () => <AuthPage mode="login" />;

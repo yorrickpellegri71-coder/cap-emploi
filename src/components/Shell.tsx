@@ -72,7 +72,9 @@ export function Shell() {
               <Link to="/messages">{t('nav.messages')}</Link>
               <Link to="/profil">{t('nav.profile')}</Link>
               <Link to="/tarifs">{isPremium(profile) ? t('nav.premium') : t('nav.pricing')}</Link>
+              <Link to="/conditions">{t('nav.terms')}</Link>
               <Link to="/confidentialite">{t('nav.privacy')}</Link>
+              <Link to="/mentions-legales">{t('nav.legal')}</Link>
               <button type="button" onClick={() => void signOut()}>{t('nav.signout')}</button>
             </div>
           )}
