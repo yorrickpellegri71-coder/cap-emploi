@@ -4,10 +4,10 @@ import { DossierEditor } from '../components/DossierEditor';
 import { Empty, ErrorState, Loading, Modal, Notice, errorMessage, fmtDate } from '../components/ui';
 import { useI18n } from '../i18n';
 import {
-  AiError, addManualOffer, analyzeOffer, fetchDocument, fetchReceivedOffers, importAlerts, mailtoLink, markApplied,
+  AiError, addManualOffer, analyzeOffer, collectOffers, fetchDocument, fetchReceivedOffers, importAlerts, mailtoLink, markApplied,
   createTemplateDocument, setOfferCheck, tailorDocuments, updateReceivedOffer, upsertTargetFromBrief, type ManualOffer,
 } from '../lib/api';
-import { aiEnabled } from '../lib/ai';
+import { aiEnabled, useFeatures } from '../lib/ai';
 import { isoDay } from '../lib/dates';
 import { JOB_SOURCES, sourcesFor } from '../lib/jobSources';
 import { fetchAlertEmails, mailConfigured, type MailProvider } from '../lib/mailAlerts';
@@ -331,6 +331,8 @@ export function ReceivedOffers() {
   const [view, setView] = useState<View>('new');
   const [adding, setAdding] = useState(false);
   const [mailBusy, setMailBusy] = useState<MailProvider | null>(null);
+  const [collecting, setCollecting] = useState(false);
+  const { jobs } = useFeatures();
   const [note, setNote] = useState<{ tone: 'ok' | 'error' | 'info'; text: string } | null>(null);
   const openId = params.get('offre');
 
@@ -360,6 +362,16 @@ export function ReceivedOffers() {
     } catch (e) { setNote({ tone: 'error', text: errText(e) }); } finally { setMailBusy(null); }
   };
 
+  // Collecte gratuite des offres du jour (sans IA), si le serveur a la clé Jooble.
+  const collect = async () => {
+    setCollecting(true); setNote(null);
+    try {
+      const { inserted } = await collectOffers();
+      setNote(inserted ? { tone: 'ok', text: t('offers.collected', { n: inserted }) } : { tone: 'info', text: t('offers.collectNone') });
+      if (inserted) { load(); setView('new'); }
+    } catch (e) { setNote({ tone: 'error', text: errText(e) }); } finally { setCollecting(false); }
+  };
+
   if (error != null) return <div className="page"><ErrorState error={error} onRetry={load} /></div>;
   if (!offers) return <div className="page"><Loading rows={4} /></div>;
   if (openId && open) return <div className="page stack-xl"><OfferDetail offer={open} onChange={change} onClose={() => show(null)} /></div>;
@@ -376,6 +388,13 @@ export function ReceivedOffers() {
       </header>
 
       {fresh > 0 && <Notice tone="info"><strong>{t('offers.alert', { n: fresh })}</strong> {t('offers.alertHint')}</Notice>}
+
+      {jobs && (
+        <section className="card row-between wrap" aria-label={t('offers.collect')}>
+          <p className="small muted" style={{ margin: 0, flex: '1 1 260px' }}>{t('offers.collectHint')}</p>
+          <button type="button" className="btn" disabled={collecting} onClick={() => void collect()}>{collecting ? t('common.wait') : t('offers.collect')}</button>
+        </section>
+      )}
 
       <SourcesPicker />
 

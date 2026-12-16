@@ -35,7 +35,11 @@
     "opps": "Oportunidades",
     "history": "Histórico",
     "offers": "Ofertas recebidas",
-    "offersShort": "Ofertas"
+    "offersShort": "Ofertas",
+    "pricing": "Preços",
+    "premium": "A minha assinatura",
+    "legal": "Aviso legal",
+    "terms": "Condições gerais"
   },
   "errors": {
     "network": "Não foi possível ligar ao servidor. Verifique a sua rede e tente novamente.",
@@ -80,7 +84,7 @@
     "pwdHint": "Mínimo de 8 caracteres.",
     "confirmPwd": "Confirmar a palavra-passe",
     "forgot": "Esqueceu-se da palavra-passe?",
-    "consent": "Aceito que os meus dados sejam tratados para o funcionamento do Cap Emploi Luxembourg, de acordo com a política de",
+    "consent": "Aceito as condições gerais e o tratamento dos meus dados para o funcionamento do Cap Emploi Luxembourg:",
     "loginCta": "Iniciar sessão",
     "signupCta": "Criar a minha conta",
     "haveAccount": "Já tem conta?",
@@ -109,7 +113,16 @@
       "rate": "Demasiadas tentativas. Aguarde alguns minutos antes de tentar novamente."
     },
     "showPwd": "Mostrar palavra-passe",
-    "hidePwd": "Ocultar palavra-passe"
+    "hidePwd": "Ocultar palavra-passe",
+    "planLabel": "O seu plano",
+    "plan": {
+      "free": "{n} candidaturas IA por mês",
+      "monthly": "Ilimitado, sem compromisso",
+      "pass": "3 meses, sem renovação"
+    },
+    "planFreeHint": "Pode passar para Premium a qualquer momento.",
+    "planPaidHint": "O pagamento seguro (Stripe) ser-lhe-á proposto logo após o primeiro início de sessão.",
+    "seePricing": "Ver preços"
   },
   "onboarding": {
     "title": "Bem-vindo ao Cap Emploi Luxembourg",
@@ -328,38 +341,62 @@
       "hint": "Os seus CV não mostram idade, data de nascimento nem fotografia; as experiências com mais de 15 anos são resumidas numa linha; as cartas e oportunidades apresentam a sua experiência como uma mais-valia e orientam-no também para empregadores que procuram perfis experientes. Nada é escondido nem inventado: tudo fica no seu perfil.",
       "law": "No Luxemburgo, a lei proíbe a discriminação com base na idade na contratação (lei de 28 de novembro de 2006 sobre a igualdade de tratamento)."
     },
-    "mainTrade": "Principal"
+    "mainTrade": "Principal",
+    "planTitle": "Plano",
+    "planRenews": "renova a {date}",
+    "planUntil": "até {date}",
+    "upgrade": "Passar para Premium"
   },
   "privacy": {
     "title": "Política de privacidade",
+    "intro": "Esta página explica que dados o Cap Emploi utiliza, porquê, e como exercer os seus direitos (RGPD).",
     "who": {
-      "h": "Responsável",
-      "p": "O Cap Emploi Luxembourg é editado por Yorrick Pellegri, Luxemburgo. Este texto é uma versão de lançamento, a validar antes da abertura ao público."
+      "h": "Responsável pelo tratamento",
+      "p": "{editor}, {address}, editor do Cap Emploi Luxembourg."
     },
     "data": {
       "h": "Dados tratados",
-      "p": "Endereço de e-mail, palavra-passe cifrada, perfil do candidato e CV, alvos e notas, contadores semanais e documentos gerados. Servem apenas para o funcionamento do seu espaço."
+      "p": "Endereço de e-mail, palavra-passe cifrada, perfil de candidato e CV, alvos e notas, candidaturas, ofertas recebidas, documentos gerados e contadores de utilização. Servem apenas para o funcionamento do seu espaço."
+    },
+    "basis": {
+      "h": "Fundamentos jurídicos",
+      "p": "A execução do contrato (a sua conta e os seus planos), o seu consentimento (leitura dos alertas de e-mail, que pode retirar a qualquer momento) e as nossas obrigações legais (faturas)."
     },
     "ai": {
       "h": "Inteligência artificial",
-      "p": "Para produzir os seus documentos, o seu perfil e a oferta são enviados ao modelo Claude da Anthropic através de uma função de servidor. Servem apenas para produzir os seus documentos e não são usados para treinar o modelo."
+      "p": "Apenas quando utiliza uma função IA, o seu perfil e a oferta em causa são enviados ao modelo Claude da Anthropic (Estados Unidos, cláusulas contratuais-tipo da Comissão Europeia). Servem apenas para produzir o seu documento e não são utilizados para treinar o modelo."
+    },
+    "mail": {
+      "h": "Alertas de e-mail (opção)",
+      "p": "Se ler os seus alertas Gmail ou Outlook, o acesso é só de leitura, a partir do seu navegador e durante a leitura. Só são lidos os e-mails de sites de emprego dos últimos 14 dias para extrair as ofertas; só as ofertas são guardadas."
+    },
+    "jobs": {
+      "h": "Procura de ofertas",
+      "p": "Para encontrar as ofertas do dia, só são enviadas palavras-chave de profissão ao serviço Jooble, nunca o seu nome nem o seu CV."
+    },
+    "payment": {
+      "h": "Pagamento",
+      "p": "Os pagamentos são tratados pela Stripe. O Cap Emploi nunca vê o seu cartão bancário: só recebemos o estado do seu plano e as suas faturas."
     },
     "where": {
       "h": "Alojamento e segurança",
-      "p": "Contas e base de dados alojadas pela Supabase na União Europeia. Cada utilizador só acede aos seus próprios dados, garantido por regras de segurança ao nível da base de dados."
+      "p": "Contas e base de dados: {database}. Cada utilizador só acede aos seus próprios dados, garantido por regras de segurança na base de dados."
+    },
+    "retention": {
+      "h": "Prazo de conservação",
+      "p": "Os seus dados são guardados enquanto a sua conta existir e apagados assim que for eliminada. As faturas são guardadas 10 anos, como exige a lei luxemburguesa."
     },
     "rights": {
       "h": "Os seus direitos",
-      "p": "A partir do seu perfil, pode descarregar todos os seus dados ou eliminar a sua conta, o que apaga definitivamente todos os seus dados."
+      "p": "Pode aceder aos seus dados, corrigi-los, descarregá-los (no seu perfil), opor-se a um tratamento ou apagá-los eliminando a sua conta. Pode também apresentar uma reclamação à CNPD (cnpd.lu)."
+    },
+    "cookies": {
+      "h": "Cookies",
+      "p": "Nenhum cookie publicitário nem ferramenta de rastreio. Só são guardados elementos técnicos no seu navegador: sessão de ligação e língua escolhida."
     },
     "contact": {
       "h": "Contacto",
-      "p": "Para qualquer questão sobre os seus dados ou para exercer os seus direitos, escreva-nos:"
-    },
-    "updated": "Versão de 23 de novembro de 2026.",
-    "mail": {
-      "h": "Alertas de e-mail (opção)",
-      "p": "Se ler os seus alertas do Gmail ou do Outlook, o acesso é só de leitura, a partir do seu navegador e apenas durante a leitura. Só os e-mails dos sites de emprego dos últimos 14 dias são lidos e enviados à IA para extrair as ofertas; só as ofertas são guardadas."
+      "p": "Para qualquer pergunta sobre os seus dados ou para exercer os seus direitos, escreva-nos:"
     }
   },
   "apply": {
@@ -417,7 +454,8 @@
       "busy": "A redigir…",
       "busyHint": "Conte com cerca de um minuto: e-mail, carta, CV adaptado e apresentação.",
       "remaining": "{n} dossier(s) gratuito(s) restante(s) este mês, de {max}.",
-      "noInvention": "A IA usa apenas os factos do seu perfil."
+      "noInvention": "A IA usa apenas os factos do seu perfil.",
+      "upgrade": "Já utilizou as suas {n} candidaturas gratuitas deste mês. Passe para Premium para continuar sem limites:"
     },
     "pieces": {
       "email": "E-mail",
@@ -682,7 +720,11 @@
       "count": "{n} de {total}",
       "intro": "Marque os sites onde quer procurar. Só os sites marcados aparecem em «Candidatar». A sua escolha fica guardada no seu perfil.",
       "visit": "ver o site"
-    }
+    },
+    "collect": "Procurar as ofertas do dia",
+    "collectHint": "O Cap Emploi procura novas ofertas no Luxemburgo de acordo com o seu perfil. Gratuito, automaticamente uma vez por dia.",
+    "collected": "{n} novas ofertas adicionadas.",
+    "collectNone": "Nenhuma oferta nova de momento. Tente amanhã ou acrescente profissões no seu perfil."
   },
   "free": {
     "oppsOff": "A avaliação automática das oportunidades usa a IA, que não está ativada. Adicione as suas ofertas em «Ofertas recebidas» ou utilize «Candidatar».",
@@ -698,5 +740,139 @@
   "setup": {
     "title": "O Cap Emploi Luxembourg abre muito em breve",
     "body": "O site está online, mas as contas ainda não estão ativadas. Volte dentro de alguns dias para criar a sua conta e preparar as suas candidaturas em francês, inglês e alemão."
+  },
+  "pricing": {
+    "title": "Escolha o seu plano",
+    "intro": "Comece gratuitamente. Passe para Premium quando a sua procura acelerar.",
+    "popular": "O mais escolhido",
+    "premiumName": "Premium",
+    "free": {
+      "name": "Gratuito",
+      "per": "para sempre",
+      "pitch": "Para conhecer o Cap Emploi e organizar a sua procura."
+    },
+    "monthly": {
+      "name": "Premium",
+      "per": "por mês",
+      "pitch": "Para se candidatar muitas vezes, com candidaturas à medida."
+    },
+    "pass": {
+      "name": "Passe 3 meses",
+      "per": "pagamento único",
+      "pitch": "Para uma procura intensiva, sem assinatura."
+    },
+    "f": {
+      "profile": "Perfil e CV, interface em 5 línguas",
+      "search": "Procura de ofertas no Luxemburgo",
+      "freeDocs": "{n} candidaturas IA por mês (carta e CV adaptados)",
+      "tracking": "Acompanhamento das candidaturas e lembretes de seguimento",
+      "unlimited": "Cartas e CV adaptados pela IA, sem limite",
+      "followups": "Até 5 candidaturas preparadas todos os dias para as suas melhores oportunidades",
+      "cancel": "Sem compromisso, cancelável a qualquer momento",
+      "noRenewal": "Pagamento único, sem renovação automática"
+    },
+    "ctaFree": "Começar gratuitamente",
+    "ctaSignup": "Criar a minha conta",
+    "ctaMonthly": "Assinar",
+    "ctaPass": "Comprar o passe",
+    "ctaExtend": "Prolongar 3 meses",
+    "current": "O seu plano atual",
+    "backApp": "Voltar à aplicação",
+    "manage": "Gerir a assinatura e as faturas",
+    "thanks": "Obrigado, o seu pagamento está confirmado.",
+    "activeUntil": "Premium ativo até {date}.",
+    "activeGift": "Premium está ativo na sua conta.",
+    "pending": "Pagamento recebido, ativação em curso… A página atualiza-se dentro de segundos.",
+    "canceled": "Pagamento cancelado: nada foi cobrado.",
+    "legal": "Preços em euros, IVA incluído. Pagamento seguro pela Stripe: o Cap Emploi nunca vê o seu cartão.",
+    "err": {
+      "billing_disabled": "O pagamento online ainda não está disponível. Tente novamente em breve.",
+      "already_subscribed": "Já tem uma assinatura.",
+      "no_customer": "Não há nenhum pagamento registado nesta conta.",
+      "billing_unavailable": "O serviço de pagamento não responde. Tente novamente dentro de instantes.",
+      "network": "Não foi possível contactar o servidor. Verifique a ligação e tente novamente.",
+      "unauthorized": "A sua sessão expirou. Inicie sessão novamente.",
+      "server_error": "Ocorreu um erro. Tente novamente dentro de instantes."
+    },
+    "consent": "Aceito as condições gerais e peço que o Premium comece de imediato. Sei que, em caso de desistência no prazo de 14 dias, a parte já utilizada continua devida.",
+    "consentErr": "Assinale a caixa acima para continuar para o pagamento.",
+    "billingOff": "O pagamento online abre em breve. Até lá, o plano Gratuito está disponível."
+  },
+  "legal": {
+    "title": "Aviso legal",
+    "pending": "registo em curso",
+    "updated": "Versão de {date}.",
+    "editor": {
+      "h": "Editor",
+      "p": "O Cap Emploi Luxembourg é editado por {editor}, {address}. Diretor da publicação: {editor}."
+    },
+    "company": {
+      "h": "Empresa",
+      "p": "Denominação social: {company}. Registo Comercial do Luxemburgo (RCS): {rcs}. IVA: {vat}. Autorização de estabelecimento: {permit}."
+    },
+    "host": {
+      "h": "Alojamento",
+      "p": "Site alojado por {host}. Contas e base de dados: {database}."
+    },
+    "content": {
+      "h": "Ofertas e conteúdos de terceiros",
+      "p": "As ofertas de emprego vêm dos empregadores e de sites de terceiros. O Cap Emploi não garante a sua exatidão nem a sua disponibilidade, e não é responsável pelas decisões dos recrutadores."
+    },
+    "ip": {
+      "h": "Propriedade intelectual",
+      "p": "O nome, o logótipo, os textos e o código do Cap Emploi estão protegidos. É proibida qualquer reprodução sem acordo escrito. Os seus documentos (CV, cartas) continuam a ser seus."
+    },
+    "contact": {
+      "h": "Contacto",
+      "p": "Para qualquer pergunta ou reclamação:"
+    }
+  },
+  "terms": {
+    "title": "Condições gerais de utilização e de venda",
+    "intro": "Estas condições aplicam-se a qualquer utilização do Cap Emploi Luxembourg, gratuita ou paga. Ao criar uma conta, aceita-as.",
+    "service": {
+      "h": "1. O serviço",
+      "p": "O Cap Emploi é um assistente de procura de emprego: acompanhamento de candidaturas, ofertas, cartas e CV adaptados. Não garante a obtenção de um emprego. Nada é enviado a um empregador sem a sua ação."
+    },
+    "account": {
+      "h": "2. A sua conta",
+      "p": "Tem de ter pelo menos 16 anos e dar informações exatas. A sua palavra-passe é pessoal: é responsável pelo que é feito com a sua conta."
+    },
+    "plans": {
+      "h": "3. Planos e preços",
+      "p": "Gratuito: {free} dossiês IA por mês. Premium: {monthly} por mês. Passe 3 meses: {pass}, pagamento único. Preços em euros, IVA incluído, indicados na página Preços. O preço pago é o que está em vigor no dia da compra."
+    },
+    "payment": {
+      "h": "4. Pagamento, renovação e cancelamento",
+      "p": "O pagamento é protegido pela Stripe. O Premium renova-se todos os meses até o cancelar, o que pode fazer a qualquer momento em «Gerir a minha assinatura»: fica ativo até ao fim do mês pago. O Passe 3 meses nunca se renova."
+    },
+    "withdrawal": {
+      "h": "5. Direito de livre resolução",
+      "p": "Tem 14 dias após a compra para desistir, sem indicar motivo, escrevendo-nos. Como pede que o Premium comece de imediato, a parte já utilizada continua devida e o restante é reembolsado no prazo de 14 dias."
+    },
+    "ai": {
+      "h": "6. Documentos produzidos pela IA",
+      "p": "As cartas, os CV e as análises são preparados a partir das suas informações. Releia-os sempre antes de os enviar: continua responsável pelo seu conteúdo. Não deixe neles nenhuma informação inexata."
+    },
+    "duties": {
+      "h": "7. Os seus compromissos",
+      "p": "Utiliza o Cap Emploi para a sua própria procura de emprego, sem uso ilegal, sem automatizar o serviço e sem tentar aceder aos dados de outras pessoas."
+    },
+    "liability": {
+      "h": "8. Responsabilidade",
+      "p": "Fazemos o possível para que o serviço esteja disponível e fiável, sem o poder garantir em permanência. Não somos responsáveis pelas ofertas de terceiros nem pelas decisões dos empregadores."
+    },
+    "end": {
+      "h": "9. Fim do contrato",
+      "p": "Pode apagar a sua conta a qualquer momento no seu perfil: todos os seus dados são apagados e uma assinatura em curso é cancelada. Podemos suspender uma conta em caso de abuso, após aviso prévio."
+    },
+    "law": {
+      "h": "10. Lei aplicável e litígios",
+      "p": "Estas condições regem-se pela lei luxemburguesa. Em caso de litígio, escreva-nos primeiro. Pode também recorrer gratuitamente ao Serviço nacional do Mediador do consumo (mediateurconsommation.lu). As regras de proteção do seu país de residência continuam aplicáveis."
+    },
+    "contact": {
+      "h": "Contacto",
+      "p": "Para uma pergunta, uma desistência ou uma reclamação:"
+    }
   }
 }

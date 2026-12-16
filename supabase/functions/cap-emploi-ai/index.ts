@@ -3,10 +3,13 @@
 //   extract     : lit un CV (texte ou PDF) et en extrait un profil structuré ;
 //   brief       : fiche entreprise à partir d'une offre ou d'un nom (résumé, attentes, idée d'outil digital, points à vérifier) ;
 //   tailor      : dossier complet (e-mail, lettre, CV, présentation) à partir d'une offre et du profil, sans inventer de faits ;
-//   search_jobs : recherche d'offres au Luxembourg par l'API officielle de Jooble (si JOOBLE_API_KEY est défini) ;
+//   status      : (sans session) fonctions disponibles selon les secrets posés : IA, collecte d'offres, paiement ;
+//   search_jobs : recherche d'offres au Luxembourg par l'API officielle de Jooble (si CAP_JOOBLE_API_KEY est défini) ;
+//   collect_offers : collecte SANS IA des offres du jour (Jooble) selon le profil, rangées dans « Offres reçues » ;
 //   discover    : « Opportunités pour moi » : offres et entreprises cibles probables, notées selon le profil ;
 //   prepare     : prépare le dossier complet d'une opportunité et la place dans la file « À valider » ;
-//   daily       : tâche planifiée (en-tête x-cron-secret) : opportunités du jour et résumé, e-mail facultatif.
+//   daily       : tâche planifiée (en-tête x-cron-secret) : opportunités du jour et résumé, e-mail facultatif ;
+//                 sans clé Claude, elle se contente de collecter les offres du jour (gratuit).
 // Rien n'est jamais envoyé à un employeur : l'envoi reste fait par l'utilisateur, après validation.
 // Les secrets sont communs à tout le projet hôte : ceux de Cap Emploi sont préfixés CAP_ pour ne jamais se mélanger.
 // Attendu : CAP_ANTHROPIC_API_KEY ; facultatifs : CAP_CLAUDE_MODEL, CAP_FREE_DOCS_PER_MONTH, CAP_ALLOWED_ORIGIN, CAP_JOOBLE_API_KEY,
@@ -229,6 +232,13 @@ Write all documents entirely in the requested output language. "company" and "jo
 
 const monthKey = () => new Date().toISOString().slice(0, 7);
 
+/** Premium : accès offert (plan), abonnement mensuel en cours ou Pass 3 mois valable. Même règle que cap_emploi.is_premium. */
+const PREMIUM_COLS = 'plan, premium_until, pass_until';
+function isPremium(p: { plan?: string; premium_until?: string | null; pass_until?: string | null }): boolean {
+  const now = Date.now();
+  return p.plan === 'premium' || [p.premium_until, p.pass_until].some((d) => !!d && new Date(d).getTime() > now);
+}
+
 async function usageRow(admin: Db, userId: string) {
   const { data, error } = await admin.from('ai_usage').select('*').eq('user_id', userId).eq('month', monthKey()).maybeSingle();
   if (error) throw error;
@@ -301,13 +311,13 @@ async function tailor(body: Record<string, unknown>, userId: string, db: Db, adm
   if (offer.length < 80) throw new Fail('offer_too_short');
   const lang = typeof body.lang === 'string' && body.lang in LANG_NAMES ? body.lang : 'fr';
 
-  const { data: profile, error } = await db.from('profiles').select('display_name, plan, cv_text, profile_data, senior_mode').eq('id', userId).single();
+  const { data: profile, error } = await db.from('profiles').select(`display_name, ${PREMIUM_COLS}, cv_text, profile_data, senior_mode`).eq('id', userId).single();
   if (error) throw error;
   const facts = profile.profile_data && Object.keys(profile.profile_data).length ? JSON.stringify(profile.profile_data, null, 1) : '';
   if (!facts && !profile.cv_text.trim()) throw new Fail('profile_empty');
 
   const row = await usageRow(admin, userId);
-  if (profile.plan === 'free' && row.documents >= FREE_DOCS) throw new Fail('quota_documents', 402);
+  if (!isPremium(profile) && row.documents >= FREE_DOCS) throw new Fail('quota_documents', 402);
 
   let target: { company: string; contact_name: string; contact_role: string; brief: Record<string, unknown> } | null = null;
   if (typeof body.target_id === 'string' && body.target_id) {
@@ -345,7 +355,7 @@ async function tailor(body: Record<string, unknown>, userId: string, db: Db, adm
     gaps: Array.isArray(result.gaps) ? result.gaps : [],
   }).select().single();
   if (insErr) throw insErr;
-  return { document: doc, remaining: profile.plan === 'free' ? Math.max(FREE_DOCS - row.documents - 1, 0) : null };
+  return { document: doc, remaining: !isPremium(profile) ? Math.max(FREE_DOCS - row.documents - 1, 0) : null };
 }
 
 async function companyBrief(body: Record<string, unknown>, userId: string, admin: Db) {
@@ -407,6 +417,54 @@ async function jooble(key: string, keywords: string, location: string, page = 1)
   };
 }
 
+// ───────────────────────── Collecte d'offres sans IA ─────────────────────────
+
+const MAX_COLLECT_QUERIES = 3;
+
+/**
+ * Offres du jour pour un utilisateur, sans IA : requêtes tirées du profil, API officielle de Jooble,
+ * nouvelles offres seulement, rangées dans « Offres reçues » (origine « collected »). Ne coûte rien.
+ */
+async function collectOffers(db: Db, admin: Db, userId: string): Promise<{ inserted: number; queries: string[] }> {
+  const key = Deno.env.get('CAP_JOOBLE_API_KEY');
+  if (!key) throw new Fail('search_disabled', 501);
+  const profile = await loadProfile(db, userId);
+  const queries = (await profileQueries(db, profile)).slice(0, MAX_COLLECT_QUERIES);
+  if (!queries.length) throw new Fail('profile_empty');
+  const usage = await usageRow(admin, userId);
+  if ((usage.searches ?? 0) + queries.length > MAX_SEARCHES) throw new Fail('quota_searches', 429);
+
+  const rows = new Map<string, Record<string, unknown>>();
+  for (const q of queries) {
+    let jobs: Job[] = [];
+    try { jobs = (await jooble(key, q, 'Luxembourg')).jobs; } catch { continue; /* une requête en échec ne bloque pas les autres */ }
+    await recordUsage(admin, userId, 'searches');
+    for (const j of jobs) {
+      if (!j.title) continue;
+      const link = /^https?:\/\//.test(j.link) ? j.link.slice(0, 1000) : '';
+      const k = offerKey(link, j.title, j.company);
+      if (rows.has(k)) continue;
+      const updated = Date.parse(j.updated);
+      rows.set(k, {
+        user_id: userId, origin: 'collected', source: (j.source || 'Jooble').slice(0, 120), title: j.title.slice(0, 200),
+        company: j.company.slice(0, 200), location: j.location.slice(0, 120), link,
+        offer_text: [j.snippet, j.salary ? `Salaire / Salary: ${j.salary}` : ''].filter(Boolean).join('\n\n').slice(0, 4000),
+        dedupe_key: k, received_at: Number.isFinite(updated) ? new Date(updated).toISOString() : new Date().toISOString(),
+      });
+    }
+  }
+  if (!rows.size) return { inserted: 0, queries };
+  const { data, error } = await db.from('received_offers').upsert([...rows.values()], { onConflict: 'user_id,dedupe_key', ignoreDuplicates: true }).select('id');
+  if (error) throw error;
+  return { inserted: (data ?? []).length, queries };
+}
+
+/** Fonctions disponibles, d'après les secrets posés sur le projet (aucune valeur n'est renvoyée). */
+function status() {
+  const has = (k: string) => !!Deno.env.get(k);
+  return { ai: has('CAP_ANTHROPIC_API_KEY'), jobs: has('CAP_JOOBLE_API_KEY'), billing: has('CAP_STRIPE_SECRET_KEY') && has('CAP_STRIPE_WEBHOOK_SECRET') };
+}
+
 // ───────────────────────── Opportunités pour moi ─────────────────────────
 
 const MAX_DISCOVERIES = 40;
@@ -443,7 +501,7 @@ The candidate may target several fields, including fields next to their backgrou
 Be strict: 80+ only for a strong, evident match. Write reasons and sectors in the requested output language.`;
 
 type Profile = {
-  display_name: string; ui_lang: string; doc_lang: string; trade: string; target_trades: string[]; senior_mode: boolean; plan: string; cv_text: string;
+  display_name: string; ui_lang: string; doc_lang: string; trade: string; target_trades: string[]; senior_mode: boolean; plan: string; premium_until: string | null; pass_until: string | null; cv_text: string;
   profile_data: Record<string, unknown>; opp_auto_prepare: boolean; opp_min_score: number;
 };
 type Opportunity = { id: string; kind: string; title: string; company: string; location: string; sector: string; source: string; link: string; snippet: string; score: number; reason: string; status: string; target_id: string | null };
@@ -454,7 +512,7 @@ const offerKey = (link: string, title: string, company: string) => (link ? `link
 
 async function loadProfile(db: Db, userId: string): Promise<Profile> {
   const { data, error } = await db.from('profiles')
-    .select('display_name, ui_lang, doc_lang, trade, target_trades, senior_mode, plan, cv_text, profile_data, opp_auto_prepare, opp_min_score').eq('id', userId).single();
+    .select('display_name, ui_lang, doc_lang, trade, target_trades, senior_mode, plan, premium_until, pass_until, cv_text, profile_data, opp_auto_prepare, opp_min_score').eq('id', userId).single();
   if (error) throw error;
   return data as Profile;
 }
@@ -559,7 +617,7 @@ async function discoverFor(db: Db, admin: Db, userId: string) {
   await admin.from('profiles').update({ opp_last_run: new Date().toISOString() }).eq('id', userId);
 
   // 3. Opportunités à préparer automatiquement : au-dessus du seuil, dans la limite du quota.
-  const docsLeft = profile.plan === 'free' ? Math.max(FREE_DOCS - usage.documents, 0) : 5;
+  const docsLeft = !isPremium(profile) ? Math.max(FREE_DOCS - usage.documents, 0) : 5;
   const toPrepare = profile.opp_auto_prepare
     ? inserted.filter((o) => o.score >= profile.opp_min_score).sort((a, b) => b.score - a.score).slice(0, docsLeft).map((o) => o.id)
     : [];
@@ -660,6 +718,13 @@ async function daily(admin: Db) {
   for (const u of users ?? []) {
     if (Date.now() - started > 60_000) break;
     try {
+      if (!Deno.env.get('CAP_ANTHROPIC_API_KEY')) {
+        // Sans IA : collecte gratuite des offres du jour, puis on passe à l'utilisateur suivant.
+        await collectOffers(admin, admin, u.id);
+        await admin.from('profiles').update({ opp_last_run: new Date().toISOString() }).eq('id', u.id);
+        done.push(u.id);
+        continue;
+      }
       const { inserted, toPrepare } = await discoverFor(admin, admin, u.id);
       let prepared = 0;
       for (const id of toPrepare.slice(0, 1)) {
@@ -753,6 +818,8 @@ Deno.serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405);
 
   try {
+    const peek = await req.clone().json().catch(() => ({})) as Record<string, unknown>;
+    if (peek.action === 'status') return json(status());
     const authHeader = req.headers.get('Authorization') ?? '';
     const url = Deno.env.get('SUPABASE_URL')!;
     // Tâche planifiée : authentifiée par un secret partagé, sans session utilisateur.
@@ -772,6 +839,7 @@ Deno.serve(async (req) => {
     if (body.action === 'tailor') return json(await tailor(body, user.id, db, admin));
     if (body.action === 'brief') return json(await companyBrief(body, user.id, admin));
     if (body.action === 'search_jobs') return json(await searchJobs(body, user.id, admin));
+    if (body.action === 'collect_offers') return json(await collectOffers(db, admin, user.id));
     if (body.action === 'discover') {
       const { inserted, toPrepare, jobsEnabled } = await discoverFor(db, admin, user.id);
       await recordDigest(admin, user.id, inserted, 0);
