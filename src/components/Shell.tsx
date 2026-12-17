@@ -10,13 +10,13 @@ import { Brand, LangSwitch } from './ui';
 // Cinq onglets, dans l'ordre du parcours : le profil, puis tout ce qui en découle.
 // Chaque onglet peut regrouper plusieurs pages, présentées en sous-onglets.
 const NAV = [
-  { to: '/profil', key: 'nav.profile', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', pages: [] as { to: string; key: string }[] },
+  { to: '/profil', key: 'nav.profile', short: 'nav.profileShort', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0', pages: [] as { to: string; key: string }[] },
   { to: '/offres', key: 'nav.offers', short: 'nav.offersShort', icon: 'M4 4h16v12H4zM4 4l8 7 8-7M8 20h8',
     pages: [{ to: '/offres', key: 'nav.received' }, { to: '/opportunites', key: 'nav.suggested' }] },
   { to: '/postuler', key: 'nav.apply', icon: 'M3 11 21 3l-8 18-2-8-8-2zM11 13l10-10', pages: [] },
   { to: '/historique', key: 'nav.applications', short: 'nav.applicationsShort', icon: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3',
     pages: [{ to: '/historique', key: 'nav.sent' }, { to: '/cibles', key: 'nav.targets' }, { to: '/messages', key: 'nav.messages' }] },
-  { to: '/semaine', key: 'nav.week', icon: 'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', pages: [] },
+  { to: '/semaine', key: 'nav.week', short: 'nav.weekShort', icon: 'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', pages: [] },
 ];
 
 /** Onglet principal de la page affichée (une page regroupée allume son onglet). */
