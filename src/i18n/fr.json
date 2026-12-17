@@ -45,7 +45,9 @@
     "applicationsShort": "Candidatures",
     "received": "Offres reçues",
     "suggested": "Suggestions",
-    "sent": "Envoyées"
+    "sent": "Envoyées",
+    "profileShort": "Profil",
+    "weekShort": "Semaine"
   },
   "errors": {
     "network": "Connexion au serveur impossible. Vérifiez votre réseau puis réessayez.",

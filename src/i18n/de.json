@@ -45,7 +45,9 @@
     "applicationsShort": "Bewerbungen",
     "received": "Erhaltene Angebote",
     "suggested": "Vorschläge",
-    "sent": "Gesendet"
+    "sent": "Gesendet",
+    "profileShort": "Profil",
+    "weekShort": "Woche"
   },
   "errors": {
     "network": "Keine Verbindung zum Server. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",

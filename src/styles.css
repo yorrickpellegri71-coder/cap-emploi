@@ -212,10 +212,11 @@ details summary { cursor: pointer; margin-bottom: 8px; }
 @media (max-width: 1100px) {
   .nav { display: none; }
   .tabbar { display: flex; position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--rule); z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
-  .tabbar a { flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; font-size: 10.5px; color: var(--muted); text-decoration: none; text-align: center; }
+  .tabbar a { flex: 1 1 0; min-width: 0; position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 2px; font-size: 10.5px; color: var(--muted); text-decoration: none; text-align: center; }
   .tabbar a.active { color: var(--brand-ink); font-weight: 600; }
   .tabbar a.active::after { content: ''; width: 18px; height: 3px; border-radius: 3px; background: var(--accent); margin-top: 2px; }
   @media (prefers-color-scheme: dark) { .tabbar a.active { color: var(--text); } }
+  .tabbar a span:not(.pill) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
   .tabbar .pill { position: absolute; top: 3px; left: calc(50% + 6px); min-width: 16px; font-size: 10px; line-height: 16px; padding: 0 4px; }
   main { padding-bottom: 72px; }
 }
@@ -231,6 +232,14 @@ details summary { cursor: pointer; margin-bottom: 8px; }
   .counter-grid, .goal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stage-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .board { grid-template-columns: repeat(6, 82vw); }
+  .board .row-between { flex-wrap: wrap; }
+  .board .input-sm { flex: 1 1 140px; }
+  /* Libellés longs (allemand, portugais) : un bouton passe sur deux lignes plutôt que de sortir de l'écran. */
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .row-between { flex-wrap: wrap; }
+  .counter .mono { white-space: nowrap; }
+  .counter > .row-between:first-child { flex-direction: column; align-items: flex-start; gap: 4px; min-height: 64px; }
+  .subnav { padding: 16px 16px 0; }
   .auth { padding: 20px; }
   .card { padding: 16px; }
 }

@@ -45,7 +45,9 @@
     "applicationsShort": "Candidaturas",
     "received": "Ofertas recebidas",
     "suggested": "Sugestões",
-    "sent": "Enviadas"
+    "sent": "Enviadas",
+    "profileShort": "Perfil",
+    "weekShort": "Semana"
   },
   "errors": {
     "network": "Não foi possível ligar ao servidor. Verifique a sua rede e tente novamente.",

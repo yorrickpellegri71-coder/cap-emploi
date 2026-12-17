@@ -45,7 +45,9 @@
     "applicationsShort": "Applications",
     "received": "Received offers",
     "suggested": "Suggestions",
-    "sent": "Sent"
+    "sent": "Sent",
+    "profileShort": "Profile",
+    "weekShort": "Week"
   },
   "errors": {
     "network": "Cannot reach the server. Check your connection and try again.",

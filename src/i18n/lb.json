@@ -45,7 +45,9 @@
     "applicationsShort": "Kandidaturen",
     "received": "Kritt Offeren",
     "suggested": "Virschléi",
-    "sent": "Geschéckt"
+    "sent": "Geschéckt",
+    "profileShort": "Profil",
+    "weekShort": "Woch"
   },
   "errors": {
     "network": "Keng Verbindung mam Server. Kontrolléiert Äert Netz a probéiert et nach eng Kéier.",
@@ -205,7 +207,7 @@
     }
   },
   "counters": {
-    "contacts": "Direkt Kontakter",
+    "contacts": "Direktkontakter",
     "applications": "Kandidaturen",
     "followups": "Nofroen",
     "posts": "Publikatiounen",
@@ -216,7 +218,7 @@
     "todo": "Ze kontaktéieren",
     "contacted": "Kontaktéiert",
     "followed_up": "Nogefrot",
-    "interview": "Rendez-vous / Entretien",
+    "interview": "Rendez-vous / Gespréich",
     "offer": "Offer",
     "rejected": "Net zréckbehalen"
   },
@@ -261,7 +263,7 @@
     "company": "Firma",
     "companyRequired": "Gitt den Numm vun der Firma un.",
     "sector": "Secteur",
-    "contact": "Décideur",
+    "contact": "Entscheeder",
     "role": "Funktioun",
     "channel": "Kanal",
     "priority": "Prioritéit",
@@ -269,13 +271,13 @@
     "lastContact": "Leschte Kontakt",
     "jobUrl": "Link vun der Offer",
     "notes": "Notizen",
-    "noContact": "Décideur nach ze fannen",
+    "noContact": "Entscheeder nach ze fannen",
     "confirmDelete": "Dëst Zil läschen?",
     "tailor": "Kandidatur virbereeden",
     "next": {
       "todo": "Kontaktéiert",
       "contacted": "Nogefrot",
-      "followed_up": "Entretien",
+      "followed_up": "Gespréich",
       "interview": "Offer"
     }
   },
@@ -580,7 +582,7 @@
     "statuses": {
       "sent": "Geschéckt",
       "followed_up": "Nogefrot",
-      "interview": "Entretien",
+      "interview": "Virstellungsgespréich",
       "offer": "Offer",
       "rejected": "Ofsot",
       "no_reply": "Keng Äntwert",
@@ -589,7 +591,7 @@
     "types": {
       "rejection": "Ofsot",
       "info_request": "Fro no Informatiounen",
-      "interview": "Entretien",
+      "interview": "Virstellungsgespréich",
       "offer": "Offer",
       "no_reply": "Keng Äntwert"
     },
@@ -679,14 +681,14 @@
     },
     "analyze": "Offer mat der KI analyséieren",
     "reanalyze": "Analys nei starten",
-    "analyzeHint": "D'KI beschreift de Posten, d'Firma, den Uert, de Contrat, d'Pai, d'Sproochen, d'Missiounen an d'Ufuerderungen am Detail a vergläicht dat dann mat Ärem Profil.",
+    "analyzeHint": "D'KI beschreift de Posten, d'Firma, den Uert, de Kontrakt, d'Pai, d'Sproochen, d'Missiounen an d'Ufuerderungen am Detail a vergläicht dat dann mat Ärem Profil.",
     "notStated": "Net an der Offer uginn",
     "aiNote": "Analys vun der KI op Basis vum Text vun der Offer an Ärem Profil: kontrolléiert déi wichteg Punkten an der Annonce.",
     "fields": {
       "job_title": "Posten",
       "company": "Firma",
       "location": "Uert",
-      "contract": "Contrat",
+      "contract": "Kontrakt",
       "salary": "Pai",
       "languages": "Sproochen",
       "missions": "Missiounen",
@@ -701,7 +703,7 @@
     },
     "checks": {
       "offer_read": "Ech hunn d'Offer ganz gelies",
-      "conditions_ok": "Ech akzeptéieren d'Konditiounen (Contrat, Uert, Aarbechtszäiten, Pai)",
+      "conditions_ok": "Ech akzeptéieren d'Konditiounen (Kontrakt, Uert, Aarbechtszäiten, Pai)",
       "docs_reviewed": "Ech hunn d'Dokumenter nogelies a korrigéiert, wat néideg war"
     },
     "prepareHint": "Kräizt déi zwou Këschten un, fir d'Virbereedung vun der E-Mail, dem Bréif, dem ugepasste CV an der Presentatioun ze validéieren.",
@@ -749,7 +751,7 @@
     "pdfOff": "Dëse PDF huet keen liesbaren Text (gescannten CV?): als .docx importéieren oder den Text apechen.",
     "cvImported": "Text vum CV importéiert. Fëllt elo d'Felder hei ënnendrënner op Basis vun dësem Text aus.",
     "profileHint": "Nom Import fëllen d’Profilfelder sech eleng aus. D’Liesen ass automatesch: kuckt all Feld no. E gescannten CV (Foto oder Bild) kann net gelies ginn: benotzt e PDF oder Word, deen um Computer erstallt gouf.",
-    "analyzeOff": "Déi automatesch Analys benotzt d'KI, déi net aktivéiert ass. Liest d'Offer genee: Posten, Contrat, Uert, Pai, Sproochen an Ufuerderungen.",
+    "analyzeOff": "Déi automatesch Analys benotzt d'KI, déi net aktivéiert ass. Liest d'Offer genee: Posten, Kontrakt, Uert, Pai, Sproochen an Ufuerderungen.",
     "mailOff": "Den Ofruff vun den E-Mail-Alerte benotzt d'KI, fir d'Offeren erauszezéien; en ass net aktivéiert. Füügt d'Offere vun Hand derbäi.",
     "cvFilled": "{n} Rubrike vun Ärem CV ausgefëllt a gespäichert. Kuckt se no a verbessert wann néideg.",
     "cvNothing": "CV-Text importéiert, mee keng Rubrik erkannt: fëllt d’Felder hei ënnen aus.",
