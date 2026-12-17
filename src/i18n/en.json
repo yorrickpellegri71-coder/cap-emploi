@@ -39,7 +39,8 @@
     "pricing": "Pricing",
     "premium": "My subscription",
     "legal": "Legal notice",
-    "terms": "Terms and conditions"
+    "terms": "Terms and conditions",
+    "home": "Home"
   },
   "errors": {
     "network": "Cannot reach the server. Check your connection and try again.",
@@ -345,7 +346,8 @@
     "planTitle": "Plan",
     "planRenews": "renews on {date}",
     "planUntil": "until {date}",
-    "upgrade": "Upgrade to Premium"
+    "upgrade": "Upgrade to Premium",
+    "readyCta": "Profile ready: see the offers"
   },
   "privacy": {
     "title": "Privacy policy",

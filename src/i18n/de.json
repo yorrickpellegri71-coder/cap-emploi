@@ -39,7 +39,8 @@
     "pricing": "Preise",
     "premium": "Mein Abo",
     "legal": "Impressum",
-    "terms": "AGB"
+    "terms": "AGB",
+    "home": "Startseite"
   },
   "errors": {
     "network": "Keine Verbindung zum Server. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
@@ -345,7 +346,8 @@
     "planTitle": "Tarif",
     "planRenews": "verlängert am {date}",
     "planUntil": "bis {date}",
-    "upgrade": "Zu Premium wechseln"
+    "upgrade": "Zu Premium wechseln",
+    "readyCta": "Profil fertig: Angebote ansehen"
   },
   "privacy": {
     "title": "Datenschutzerklärung",

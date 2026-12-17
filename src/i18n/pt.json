@@ -39,7 +39,8 @@
     "pricing": "Preços",
     "premium": "A minha assinatura",
     "legal": "Aviso legal",
-    "terms": "Condições gerais"
+    "terms": "Condições gerais",
+    "home": "Início"
   },
   "errors": {
     "network": "Não foi possível ligar ao servidor. Verifique a sua rede e tente novamente.",
@@ -345,7 +346,8 @@
     "planTitle": "Plano",
     "planRenews": "renova a {date}",
     "planUntil": "até {date}",
-    "upgrade": "Passar para Premium"
+    "upgrade": "Passar para Premium",
+    "readyCta": "Perfil pronto: ver as ofertas"
   },
   "privacy": {
     "title": "Política de privacidade",

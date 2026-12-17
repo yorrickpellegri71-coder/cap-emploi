@@ -5,6 +5,7 @@ import { Brand, Empty, ErrorState, Loading } from './components/ui';
 import { useI18n } from './i18n';
 import { refreshFeatures, useFeatures } from './lib/ai';
 import { fetchFeatureStatus } from './lib/api';
+import { homePath } from './lib/profileReady';
 import { useSession } from './lib/session';
 import { ForgotPassword, Login, NewPassword, Signup } from './pages/Auth';
 import { LegalNotice, Privacy, Terms } from './pages/Legal';
@@ -59,6 +60,12 @@ function Onboarded({ want }: { want: boolean }) {
   return <Outlet />;
 }
 
+/** Accueil : le profil d'abord (l'IA en a besoin), puis directement les offres. */
+function Home() {
+  const { profile } = useSession();
+  return <Navigate to={profile ? homePath(profile) : '/profil'} replace />;
+}
+
 /** Ancienne adresse des documents : renvoie vers « Postuler » en gardant la cible. */
 function ToApply() {
   const { search } = useLocation();
@@ -70,7 +77,7 @@ function NotFound() {
   return (
     <div className="page stack-lg">
       <h1 className="h1">{t('errors.notFound')}</h1>
-      <Empty title="404" action={<Link className="btn" to="/">{t('nav.week')}</Link>} />
+      <Empty title="404" action={<Link className="btn" to="/">{t('nav.home')}</Link>} />
     </div>
   );
 }
@@ -97,7 +104,8 @@ export function App() {
         </Route>
         <Route element={<Onboarded want />}>
           <Route element={<Shell />}>
-            <Route index element={<Week />} />
+            <Route index element={<Home />} />
+            <Route path="/semaine" element={<Week />} />
             <Route path="/cibles" element={<Targets />} />
             <Route path="/messages" element={<Messages />} />
             <Route path="/opportunites" element={<Opportunities />} />

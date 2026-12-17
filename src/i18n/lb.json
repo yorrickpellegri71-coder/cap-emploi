@@ -39,7 +39,8 @@
     "pricing": "Präisser",
     "premium": "Mäin Abo",
     "legal": "Impressum",
-    "terms": "Allgemeng Konditiounen"
+    "terms": "Allgemeng Konditiounen",
+    "home": "Ufank"
   },
   "errors": {
     "network": "Keng Verbindung mam Server. Kontrolléiert Äert Netz a probéiert et nach eng Kéier.",
@@ -345,7 +346,8 @@
     "planTitle": "Formule",
     "planRenews": "verlängert den {date}",
     "planUntil": "bis den {date}",
-    "upgrade": "Op Premium wiesselen"
+    "upgrade": "Op Premium wiesselen",
+    "readyCta": "Profil fäerdeg: d’Offere kucken"
   },
   "privacy": {
     "title": "Dateschutzerklärung",
