@@ -24,23 +24,28 @@
   "nav": {
     "main": "Navigation principale",
     "skip": "Aller au contenu",
-    "week": "Semaine",
-    "targets": "Cibles",
+    "week": "Ma semaine",
+    "targets": "Entreprises ciblées",
     "messages": "Messages",
-    "profile": "Profil",
+    "profile": "Mon profil",
     "account": "Mon compte",
     "privacy": "Confidentialité",
     "signout": "Se déconnecter",
     "apply": "Postuler",
     "opps": "Opportunités",
     "history": "Historique",
-    "offers": "Offres reçues",
+    "offers": "Offres pour moi",
     "offersShort": "Offres",
     "pricing": "Tarifs",
     "premium": "Mon abonnement",
     "legal": "Mentions légales",
     "terms": "Conditions générales",
-    "home": "Accueil"
+    "home": "Accueil",
+    "applications": "Mes candidatures",
+    "applicationsShort": "Candidatures",
+    "received": "Offres reçues",
+    "suggested": "Suggestions",
+    "sent": "Envoyées"
   },
   "errors": {
     "network": "Connexion au serveur impossible. Vérifiez votre réseau puis réessayez.",
@@ -610,7 +615,18 @@
       "empty": "Aucune réponse enregistrée.",
       "emptyHint": "Notez ici chaque retour d’un employeur, même un refus : cela aide à repérer ce qui fonctionne."
     },
-    "see": "Voir l’historique"
+    "see": "Voir l’historique",
+    "summary": {
+      "tab": "Par semaine et par mois",
+      "title": "Bilan",
+      "byWeek": "Par semaine",
+      "byMonth": "Par mois",
+      "period": "Période",
+      "sent": "Candidatures envoyées",
+      "responses": "Réponses reçues",
+      "weekLabel": "Semaine {n} · {from} – {to}",
+      "empty": "Aucune candidature ni réponse pour l’instant."
+    }
   },
   "offers": {
     "eyebrow": "Alertes",

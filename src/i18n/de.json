@@ -24,23 +24,28 @@
   "nav": {
     "main": "Hauptnavigation",
     "skip": "Zum Inhalt springen",
-    "week": "Woche",
-    "targets": "Ziele",
+    "week": "Meine Woche",
+    "targets": "Zielunternehmen",
     "messages": "Nachrichten",
-    "profile": "Profil",
+    "profile": "Mein Profil",
     "account": "Mein Konto",
     "privacy": "Datenschutz",
     "signout": "Abmelden",
     "apply": "Bewerben",
     "opps": "Chancen",
     "history": "Verlauf",
-    "offers": "Erhaltene Angebote",
+    "offers": "Angebote für mich",
     "offersShort": "Angebote",
     "pricing": "Preise",
     "premium": "Mein Abo",
     "legal": "Impressum",
     "terms": "AGB",
-    "home": "Startseite"
+    "home": "Startseite",
+    "applications": "Meine Bewerbungen",
+    "applicationsShort": "Bewerbungen",
+    "received": "Erhaltene Angebote",
+    "suggested": "Vorschläge",
+    "sent": "Gesendet"
   },
   "errors": {
     "network": "Keine Verbindung zum Server. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
@@ -610,7 +615,18 @@
       "empty": "Keine Antworten erfasst.",
       "emptyHint": "Erfassen Sie hier jede Rückmeldung eines Arbeitgebers, auch Absagen: So sehen Sie, was funktioniert."
     },
-    "see": "Verlauf ansehen"
+    "see": "Verlauf ansehen",
+    "summary": {
+      "tab": "Nach Woche und Monat",
+      "title": "Übersicht",
+      "byWeek": "Pro Woche",
+      "byMonth": "Pro Monat",
+      "period": "Zeitraum",
+      "sent": "Gesendete Bewerbungen",
+      "responses": "Erhaltene Antworten",
+      "weekLabel": "Woche {n} · {from} – {to}",
+      "empty": "Noch keine Bewerbungen oder Antworten."
+    }
   },
   "offers": {
     "eyebrow": "Benachrichtigungen",

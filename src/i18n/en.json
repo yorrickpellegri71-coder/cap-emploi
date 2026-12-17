@@ -24,23 +24,28 @@
   "nav": {
     "main": "Main navigation",
     "skip": "Skip to content",
-    "week": "Week",
-    "targets": "Targets",
+    "week": "My week",
+    "targets": "Target companies",
     "messages": "Messages",
-    "profile": "Profile",
+    "profile": "My profile",
     "account": "My account",
     "privacy": "Privacy",
     "signout": "Sign out",
     "apply": "Apply",
     "opps": "Opportunities",
     "history": "History",
-    "offers": "Received offers",
-    "offersShort": "Offers",
+    "offers": "Jobs for me",
+    "offersShort": "Jobs",
     "pricing": "Pricing",
     "premium": "My subscription",
     "legal": "Legal notice",
     "terms": "Terms and conditions",
-    "home": "Home"
+    "home": "Home",
+    "applications": "My applications",
+    "applicationsShort": "Applications",
+    "received": "Received offers",
+    "suggested": "Suggestions",
+    "sent": "Sent"
   },
   "errors": {
     "network": "Cannot reach the server. Check your connection and try again.",
@@ -610,7 +615,18 @@
       "empty": "No replies recorded.",
       "emptyHint": "Log every reply from an employer here, even a rejection: it helps you see what works."
     },
-    "see": "See history"
+    "see": "See history",
+    "summary": {
+      "tab": "By week and month",
+      "title": "Summary",
+      "byWeek": "By week",
+      "byMonth": "By month",
+      "period": "Period",
+      "sent": "Applications sent",
+      "responses": "Replies received",
+      "weekLabel": "Week {n} · {from} – {to}",
+      "empty": "No applications or replies yet."
+    }
   },
   "offers": {
     "eyebrow": "Alerts",

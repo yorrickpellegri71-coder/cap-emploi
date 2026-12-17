@@ -65,7 +65,7 @@ vi.mock('./lib/supabase', () => {
   };
 });
 
-const ROUTES = ['/', '/semaine', '/profil?bienvenue=1', '/opportunites', '/cibles', '/messages?cible=t1&type=followup', '/postuler', '/postuler?cible=t1', '/postuler?cible=t2', '/documents?cible=t1', '/profil', '/historique', '/historique?vue=reponses', '/offres', '/offres?offre=ro1', '/offres?offre=ro2', '/confidentialite', '/inconnu'];
+const ROUTES = ['/', '/semaine', '/profil?bienvenue=1', '/opportunites', '/cibles', '/messages?cible=t1&type=followup', '/postuler', '/postuler?cible=t1', '/postuler?cible=t2', '/documents?cible=t1', '/profil', '/historique', '/historique?vue=reponses', '/historique?vue=bilan', '/offres', '/offres?offre=ro1', '/offres?offre=ro2', '/confidentialite', '/inconnu'];
 
 afterEach(cleanup);
 
@@ -112,6 +112,13 @@ describe('métiers visés et profil expérimenté', () => {
     expect(c.textContent).toContain('Conseil, formation et transition :');
     expect((c.querySelectorAll('input[name="trades"]:checked')).length).toBe(4);
     expect(c.textContent).toContain('loi du 28 novembre 2006');
+  });
+  it('cinq onglets dans l’ordre du parcours, pages regroupées en sous-onglets', async () => {
+    const c = await show('/cibles');
+    const tabs = [...c.querySelectorAll('.nav a')].map((a) => a.firstChild?.textContent);
+    expect(tabs).toEqual(['Mon profil', 'Offres pour moi', 'Postuler', 'Mes candidatures', 'Ma semaine']);
+    expect(c.querySelector('.nav a.active')?.textContent).toBe('Mes candidatures');
+    expect([...c.querySelectorAll('.subnav a')].map((a) => a.textContent)).toEqual(['Envoyées', 'Entreprises ciblées', 'Messages']);
   });
   it('Postuler propose des idées de recherche pour chaque métier visé', async () => {
     const c = await show('/postuler');

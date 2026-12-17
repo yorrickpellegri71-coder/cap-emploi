@@ -24,23 +24,28 @@
   "nav": {
     "main": "Haaptnavigatioun",
     "skip": "Direkt bei den Inhalt",
-    "week": "Woch",
-    "targets": "Ziler",
+    "week": "Meng Woch",
+    "targets": "Zilfirmen",
     "messages": "Messagen",
-    "profile": "Profil",
+    "profile": "Mäi Profil",
     "account": "Mäi Kont",
     "privacy": "Dateschutz",
     "signout": "Ofmellen",
     "apply": "Kandidéieren",
     "opps": "Chancen",
     "history": "Verlaf",
-    "offers": "Kritt Offeren",
+    "offers": "Offere fir mech",
     "offersShort": "Offeren",
     "pricing": "Präisser",
     "premium": "Mäin Abo",
     "legal": "Impressum",
     "terms": "Allgemeng Konditiounen",
-    "home": "Ufank"
+    "home": "Ufank",
+    "applications": "Meng Kandidaturen",
+    "applicationsShort": "Kandidaturen",
+    "received": "Kritt Offeren",
+    "suggested": "Virschléi",
+    "sent": "Geschéckt"
   },
   "errors": {
     "network": "Keng Verbindung mam Server. Kontrolléiert Äert Netz a probéiert et nach eng Kéier.",
@@ -610,7 +615,18 @@
       "empty": "Nach keng Äntwert agedroen.",
       "emptyHint": "Notéiert hei all Récksmeldung vun engem Patron, och en Ofsot: dat hëlleft ze erkennen, wat funktionéiert."
     },
-    "see": "Verlaf kucken"
+    "see": "Verlaf kucken",
+    "summary": {
+      "tab": "No Woch a Mount",
+      "title": "Bilan",
+      "byWeek": "Pro Woch",
+      "byMonth": "Pro Mount",
+      "period": "Zäitraum",
+      "sent": "Geschéckt Kandidaturen",
+      "responses": "Kritt Äntwerten",
+      "weekLabel": "Woch {n} · {from} – {to}",
+      "empty": "Nach keng Kandidaturen oder Äntwerten."
+    }
   },
   "offers": {
     "eyebrow": "Alerten",
