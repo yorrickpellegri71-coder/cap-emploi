@@ -25,7 +25,7 @@
     "main": "Haaptnavigatioun",
     "skip": "Direkt bei den Inhalt",
     "week": "Meng Woch",
-    "targets": "Zilfirmen",
+    "targets": "Ziler",
     "messages": "Messagen",
     "profile": "Mäi Profil",
     "account": "Mäi Kont",
@@ -45,7 +45,7 @@
     "applicationsShort": "Kandidaturen",
     "received": "Kritt Offeren",
     "suggested": "Virschléi",
-    "sent": "Geschéckt",
+    "sent": "Verlaf",
     "profileShort": "Profil",
     "weekShort": "Woch"
   },

@@ -15,7 +15,7 @@ const NAV = [
     pages: [{ to: '/offres', key: 'nav.received' }, { to: '/opportunites', key: 'nav.suggested' }] },
   { to: '/postuler', key: 'nav.apply', icon: 'M3 11 21 3l-8 18-2-8-8-2zM11 13l10-10', pages: [] },
   { to: '/historique', key: 'nav.applications', short: 'nav.applicationsShort', icon: 'M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 3',
-    pages: [{ to: '/historique', key: 'nav.sent' }, { to: '/cibles', key: 'nav.targets' }, { to: '/messages', key: 'nav.messages' }] },
+    pages: [{ to: '/cibles', key: 'nav.targets' }, { to: '/historique', key: 'nav.sent' }, { to: '/messages', key: 'nav.messages' }], flatOnDesktop: true },
   { to: '/semaine', key: 'nav.week', short: 'nav.weekShort', icon: 'M3 4h18v17H3zM3 9h18M8 2v4M16 2v4', pages: [] },
 ];
 
@@ -58,8 +58,9 @@ export function Shell() {
       <header className="topbar">
         <Brand />
         <nav className="nav" aria-label={t('nav.main')}>
-          {NAV.map((n) => (
-            <NavLink key={n.to} to={n.to} className={() => (current === n ? 'active' : '')}>
+          {/* Sur ordinateur, Cibles, Historique et Messages sont des onglets à part entière. */}
+          {NAV.flatMap((n) => ('flatOnDesktop' in n ? n.pages : [n])).map((n) => (
+            <NavLink key={n.to} to={n.to} className={({ isActive }) => (isActive || current === n ? 'active' : '')}>
               {t(n.key)}
               {badge(n.to) > 0 && <span className="pill">{badge(n.to)}</span>}
             </NavLink>
@@ -73,6 +74,9 @@ export function Shell() {
           </button>
           {menu && (
             <div className="popover menu">
+              <Link to="/cibles">{t('nav.targets')}</Link>
+              <Link to="/historique">{t('nav.sent')}</Link>
+              <Link to="/messages">{t('nav.messages')}</Link>
               <Link to="/tarifs">{isPremium(profile) ? t('nav.premium') : t('nav.pricing')}</Link>
               <Link to="/conditions">{t('nav.terms')}</Link>
               <Link to="/confidentialite">{t('nav.privacy')}</Link>
@@ -84,8 +88,8 @@ export function Shell() {
       </header>
       <main id="contenu">
         {current && current.pages.length > 1 && (
-          <nav className="subnav" aria-label={t(current.key)}>
-            <div className="tabs">
+          <nav className={'flatOnDesktop' in current ? 'subnav subnav-mobile' : 'subnav'} aria-label={t(current.key)}>
+            <div className="tabs subtabs">
               {current.pages.map((p) => <NavLink key={p.to} to={p.to}>{t(p.key)}</NavLink>)}
             </div>
           </nav>

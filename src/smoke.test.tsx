@@ -116,9 +116,10 @@ describe('métiers visés et profil expérimenté', () => {
   it('cinq onglets dans l’ordre du parcours, pages regroupées en sous-onglets', async () => {
     const c = await show('/cibles');
     const tabs = [...c.querySelectorAll('.nav a')].map((a) => a.firstChild?.textContent);
-    expect(tabs).toEqual(['Mon profil', 'Offres pour moi', 'Postuler', 'Mes candidatures', 'Ma semaine']);
-    expect(c.querySelector('.nav a.active')?.textContent).toBe('Mes candidatures');
-    expect([...c.querySelectorAll('.subnav a')].map((a) => a.textContent)).toEqual(['Envoyées', 'Entreprises ciblées', 'Messages']);
+    expect(tabs).toEqual(['Mon profil', 'Offres pour moi', 'Postuler', 'Cibles', 'Historique', 'Messages', 'Ma semaine']);
+    expect(c.querySelector('.nav a.active')?.textContent).toBe('Cibles');
+    expect([...c.querySelectorAll('.tabbar a')].map((a) => a.querySelector('span')?.textContent)).toEqual(['Profil', 'Offres', 'Postuler', 'Candidatures', 'Semaine']);
+    expect([...c.querySelectorAll('.subnav a')].map((a) => a.textContent)).toEqual(['Cibles', 'Historique', 'Messages']);
   });
   it('Postuler propose des idées de recherche pour chaque métier visé', async () => {
     const c = await show('/postuler');
