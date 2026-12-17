@@ -4,6 +4,7 @@ import { Notice, errorMessage } from '../components/ui';
 import { useI18n } from '../i18n';
 import { AiError, deleteMyAccount, exportMyData, extractProfile, openBillingPortal } from '../lib/api';
 import { isPremium, premiumEnd } from '../lib/plans';
+import { profileReady } from '../lib/profileReady';
 import { aiEnabled } from '../lib/ai';
 import { mergeProfile, parseCv } from '../lib/cvParse';
 import { useApp } from '../lib/session';
@@ -227,7 +228,8 @@ export function Profile() {
         <button type="button" className="btn btn-primary" disabled={saving} onClick={() => void save()}>{saving ? t('common.wait') : t('common.save')}</button>
       </header>
 
-      {welcome && <Notice tone="info">{t('profile.welcome')}</Notice>}
+      {welcome && !profileReady(profile) && <Notice tone="info">{t('profile.welcome')}</Notice>}
+      {welcome && profileReady(profile) && <Link className="btn btn-primary" to="/offres">{t('profile.readyCta')}</Link>}
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}
 
       <section className="card stack-lg" aria-labelledby="cv-h">

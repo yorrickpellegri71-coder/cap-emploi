@@ -65,7 +65,7 @@ vi.mock('./lib/supabase', () => {
   };
 });
 
-const ROUTES = ['/', '/opportunites', '/cibles', '/messages?cible=t1&type=followup', '/postuler', '/postuler?cible=t1', '/postuler?cible=t2', '/documents?cible=t1', '/profil', '/historique', '/historique?vue=reponses', '/offres', '/offres?offre=ro1', '/offres?offre=ro2', '/confidentialite', '/inconnu'];
+const ROUTES = ['/', '/semaine', '/profil?bienvenue=1', '/opportunites', '/cibles', '/messages?cible=t1&type=followup', '/postuler', '/postuler?cible=t1', '/postuler?cible=t2', '/documents?cible=t1', '/profil', '/historique', '/historique?vue=reponses', '/offres', '/offres?offre=ro1', '/offres?offre=ro2', '/confidentialite', '/inconnu'];
 
 afterEach(cleanup);
 
