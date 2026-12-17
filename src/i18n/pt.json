@@ -24,23 +24,28 @@
   "nav": {
     "main": "Navegação principal",
     "skip": "Ir para o conteúdo",
-    "week": "Semana",
-    "targets": "Alvos",
+    "week": "A minha semana",
+    "targets": "Empresas-alvo",
     "messages": "Mensagens",
-    "profile": "Perfil",
+    "profile": "O meu perfil",
     "account": "A minha conta",
     "privacy": "Privacidade",
     "signout": "Terminar sessão",
     "apply": "Candidatar",
     "opps": "Oportunidades",
     "history": "Histórico",
-    "offers": "Ofertas recebidas",
+    "offers": "Ofertas para mim",
     "offersShort": "Ofertas",
     "pricing": "Preços",
     "premium": "A minha assinatura",
     "legal": "Aviso legal",
     "terms": "Condições gerais",
-    "home": "Início"
+    "home": "Início",
+    "applications": "As minhas candidaturas",
+    "applicationsShort": "Candidaturas",
+    "received": "Ofertas recebidas",
+    "suggested": "Sugestões",
+    "sent": "Enviadas"
   },
   "errors": {
     "network": "Não foi possível ligar ao servidor. Verifique a sua rede e tente novamente.",
@@ -610,7 +615,18 @@
       "empty": "Nenhuma resposta registada.",
       "emptyHint": "Anote aqui cada resposta de um empregador, mesmo uma recusa: ajuda a perceber o que funciona."
     },
-    "see": "Ver o histórico"
+    "see": "Ver o histórico",
+    "summary": {
+      "tab": "Por semana e por mês",
+      "title": "Balanço",
+      "byWeek": "Por semana",
+      "byMonth": "Por mês",
+      "period": "Período",
+      "sent": "Candidaturas enviadas",
+      "responses": "Respostas recebidas",
+      "weekLabel": "Semana {n} · {from} – {to}",
+      "empty": "Ainda sem candidaturas nem respostas."
+    }
   },
   "offers": {
     "eyebrow": "Alertas",

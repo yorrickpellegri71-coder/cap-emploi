@@ -236,7 +236,7 @@ export function Opportunities() {
         <button type="button" className="btn btn-primary" disabled={!!running || !hasProfile || !aiEnabled()} onClick={() => void discover()}>{running ? t('common.wait') : t('opps.run')}</button>
       </header>
 
-      {!aiEnabled() && <Notice tone="info">{t('free.oppsOff')} <Link to="/offres">{t('nav.offers')} →</Link></Notice>}
+      {!aiEnabled() && <Notice tone="info">{t('free.oppsOff')} <Link to="/offres">{t('nav.received')} →</Link></Notice>}
       {!hasProfile && <Notice tone="warn">{t('apply.needProfile')} <Link to="/profil">{t('apply.goProfile')} →</Link></Notice>}
       {running && <Notice tone="info">{running}</Notice>}
       {notice && <Notice tone={notice.tone}>{notice.text}</Notice>}

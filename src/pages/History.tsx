@@ -6,7 +6,8 @@ import {
   deleteApplication, deleteResponse, exportXlsx, fetchApplications, fetchResponses, saveApplication, saveResponse,
   type ApplicationInput, type ResponseInput,
 } from '../lib/api';
-import { isoDay } from '../lib/dates';
+import { isoDay, weekMonday } from '../lib/dates';
+import { periodSummary, type Period } from '../lib/periods';
 import { useApp } from '../lib/session';
 import { APP_STATUSES, LANGS, PIECES, RESPONSE_TYPES, type Application, type ResponseRow } from '../lib/types';
 
@@ -426,12 +427,70 @@ function Responses({ resps, setResps, onNew, onEdit }: {
   );
 }
 
+// ───────────── Bilan par semaine ou par mois ─────────────
+
+function Summary({ apps, resps }: { apps: Application[]; resps: ResponseRow[] }) {
+  const { t, locale } = useI18n();
+  const [period, setPeriod] = useState<Period>('week');
+  const rows = useMemo(() => periodSummary(apps, resps, period), [apps, resps, period]);
+  const label = (key: string) => {
+    if (period === 'month') {
+      const [y, m] = key.split('-').map(Number);
+      const s = new Date(y, m - 1, 1).toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      return s.charAt(0).toUpperCase() + s.slice(1);
+    }
+    const from = weekMonday(key);
+    const to = new Date(from); to.setDate(from.getDate() + 6);
+    const d = (x: Date) => x.toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+    return t('history.summary.weekLabel', { n: Number(key.split('-W')[1]), from: d(from), to: d(to) });
+  };
+  return (
+    <section className="stack-lg" aria-labelledby="sum-h">
+      <div className="row-between">
+        <h2 id="sum-h" className="h2">{t('history.summary.title')}</h2>
+        <div className="tabs" role="group" aria-label={t('history.summary.title')}>
+          {(['week', 'month'] as const).map((p) => (
+            <button key={p} type="button" aria-pressed={period === p} className={period === p ? 'active' : ''} onClick={() => setPeriod(p)}>
+              {t(p === 'week' ? 'history.summary.byWeek' : 'history.summary.byMonth')}
+            </button>
+          ))}
+        </div>
+      </div>
+      {rows.length === 0 ? <Empty title={t('history.summary.empty')} />
+        : (
+          <div className="table-wrap">
+            <table className="table">
+              <thead>
+                <tr>
+                  <th>{t('history.summary.period')}</th>
+                  <th>{t('history.summary.sent')}</th>
+                  <th>{t('history.summary.responses')}</th>
+                  <th>{t('history.types.interview')}</th>
+                  <th>{t('history.types.offer')}</th>
+                  <th>{t('history.types.rejection')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {rows.map((r) => (
+                  <tr key={r.key}>
+                    <td>{label(r.key)}</td><td>{r.sent}</td><td>{r.responses}</td><td>{r.interviews}</td><td>{r.offers}</td><td>{r.rejections}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+    </section>
+  );
+}
+
 // ───────────── Page ─────────────
 
 export function History() {
   const { t } = useI18n();
   const [params, setParams] = useSearchParams();
-  const tab = params.get('vue') === 'reponses' ? 'resps' : 'apps';
+  const vue = params.get('vue');
+  const tab = vue === 'reponses' ? 'resps' : vue === 'bilan' ? 'summary' : 'apps';
   const [apps, setApps] = useState<Application[] | null>(null);
   const [resps, setResps] = useState<ResponseRow[] | null>(null);
   const [error, setError] = useState<unknown>(null);
@@ -443,7 +502,7 @@ export function History() {
   };
   useEffect(load, []);
 
-  const setTab = (v: 'apps' | 'resps') => setParams(v === 'resps' ? { vue: 'reponses' } : {}, { replace: true });
+  const setTab = (v: 'apps' | 'resps' | 'summary') => setParams(v === 'resps' ? { vue: 'reponses' } : v === 'summary' ? { vue: 'bilan' } : {}, { replace: true });
 
   return (
     <div className="page page-wide stack-xl">
@@ -461,9 +520,13 @@ export function History() {
         <button type="button" role="tab" aria-selected={tab === 'resps'} className={tab === 'resps' ? 'active' : ''} onClick={() => setTab('resps')}>
           {t('history.resps.title')}{resps ? ` (${resps.length})` : ''}
         </button>
+        <button type="button" role="tab" aria-selected={tab === 'summary'} className={tab === 'summary' ? 'active' : ''} onClick={() => setTab('summary')}>
+          {t('history.summary.tab')}
+        </button>
       </div>
       {error != null ? <ErrorState error={error} onRetry={load} />
         : !apps || !resps ? <Loading rows={4} />
+          : tab === 'summary' ? <Summary apps={apps} resps={resps} />
           : tab === 'apps'
             ? <Applications apps={apps} setApps={(f) => setApps((a) => f(a ?? []))} onRespond={(a) => setRespForm({ resp: null, from: a })} />
             : <Responses resps={resps} setResps={(f) => setResps((r) => f(r ?? []))} onNew={() => setRespForm({ resp: null, from: null })} onEdit={(r) => setRespForm({ resp: r, from: null })} />}
