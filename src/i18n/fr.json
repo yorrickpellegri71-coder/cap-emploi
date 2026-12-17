@@ -25,7 +25,7 @@
     "main": "Navigation principale",
     "skip": "Aller au contenu",
     "week": "Ma semaine",
-    "targets": "Entreprises ciblées",
+    "targets": "Cibles",
     "messages": "Messages",
     "profile": "Mon profil",
     "account": "Mon compte",
@@ -45,7 +45,7 @@
     "applicationsShort": "Candidatures",
     "received": "Offres reçues",
     "suggested": "Suggestions",
-    "sent": "Envoyées",
+    "sent": "Historique",
     "profileShort": "Profil",
     "weekShort": "Semaine"
   },
