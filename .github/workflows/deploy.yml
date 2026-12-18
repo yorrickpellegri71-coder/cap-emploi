@@ -41,6 +41,11 @@ jobs:
           VITE_AI_ENABLED: ${{ vars.VITE_AI_ENABLED || 'false' }}
           VITE_GOOGLE_CLIENT_ID: ${{ vars.VITE_GOOGLE_CLIENT_ID }}
           VITE_MS_CLIENT_ID: ${{ vars.VITE_MS_CLIENT_ID }}
+      # Démo pour les testeurs (données fictives dans le navigateur, sans compte) : …/cap-emploi/demo/
+      - run: npm run build:demo
+        env:
+          VITE_BASE: /cap-emploi/
+          VITE_DEMO_FEEDBACK_TO: ${{ vars.VITE_DEMO_FEEDBACK_TO }}
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
