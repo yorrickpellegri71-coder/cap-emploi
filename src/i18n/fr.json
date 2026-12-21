@@ -377,7 +377,7 @@
     },
     "mail": {
       "h": "Alertes e-mail (option)",
-      "p": "Si vous relevez vos alertes Gmail ou Outlook, l’accès se fait en lecture seule, depuis votre navigateur et le temps du relevé. Seuls les e-mails des sites d’emploi des 14 derniers jours sont lus pour en extraire les offres ; seules les offres sont conservées."
+      "p": "Si vous relevez vos alertes e-mail ({mail}), l’accès se fait en lecture seule, depuis votre navigateur et le temps du relevé. Seuls les e-mails des sites d’emploi des 14 derniers jours sont lus pour en extraire les offres ; seules les offres sont conservées."
     },
     "jobs": {
       "h": "Recherche d’offres",

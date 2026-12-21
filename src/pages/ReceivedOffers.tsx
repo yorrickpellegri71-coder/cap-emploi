@@ -10,7 +10,7 @@ import {
 import { aiEnabled, useFeatures } from '../lib/ai';
 import { isoDay } from '../lib/dates';
 import { JOB_SOURCES, sourcesFor } from '../lib/jobSources';
-import { fetchAlertEmails, mailConfigured, type MailProvider } from '../lib/mailAlerts';
+import { MAIL_PROVIDERS, fetchAlertEmails, mailConfigured, type MailProvider } from '../lib/mailAlerts';
 import { targetTrades } from '../lib/trades';
 import { useApp } from '../lib/session';
 import { LANGS, type DocumentRow, type Lang, type OfferCheck, type ReceivedOffer } from '../lib/types';
@@ -398,13 +398,13 @@ export function ReceivedOffers() {
 
       <SourcesPicker />
 
-      {/* Relevé des alertes e-mail : masqué tant que l'IA et la connexion Gmail/Outlook ne sont pas branchées. */}
-      {aiEnabled() && (mailConfigured('gmail') || mailConfigured('outlook')) && (
+      {/* Relevé des alertes e-mail : masqué tant que l'IA et une messagerie (Outlook ; Gmail désactivé au lancement) ne sont pas branchées. */}
+      {aiEnabled() && MAIL_PROVIDERS.some(mailConfigured) && (
       <section className="card stack" aria-labelledby="mail-h">
         <h2 id="mail-h" className="h3">{t('offers.mail.title')} <span className="xs muted">({t('common.optional')})</span></h2>
         <p className="small muted">{t('offers.mail.intro')}</p>
         <div className="row-end wrap" style={{ justifyContent: 'flex-start' }}>
-          {(['gmail', 'outlook'] as const).map((p) => (
+          {MAIL_PROVIDERS.map((p) => (
             <button key={p} type="button" className="btn btn-sm" disabled={!mailConfigured(p) || !!mailBusy} onClick={() => void readMail(p)}
               title={mailConfigured(p) ? undefined : t('offers.mail.notConfigured')}>
               {mailBusy === p ? t('common.wait') : t(`offers.mail.read_${p}`)}

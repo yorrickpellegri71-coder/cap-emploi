@@ -377,7 +377,7 @@
     },
     "mail": {
       "h": "Email alerts (optional)",
-      "p": "If you read your Gmail or Outlook alerts, access is read-only, from your browser and only for the time of the import. Only job-site emails from the last 14 days are read to extract the ads; only the ads are kept."
+      "p": "If you read your email alerts ({mail}), access is read-only, from your browser and only for the time of the import. Only job-site emails from the last 14 days are read to extract the ads; only the ads are kept."
     },
     "jobs": {
       "h": "Job search",

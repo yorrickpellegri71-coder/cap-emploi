@@ -17,3 +17,12 @@ describe('alertes e-mail', () => {
     expect(text).not.toContain('p{}');
   });
 });
+
+describe('Gmail au lancement', () => {
+  it('est désactivé par défaut, Outlook reste proposé', async () => {
+    const { GMAIL_ENABLED, MAIL_PROVIDERS, mailConfigured } = await import('./mailAlerts');
+    expect(GMAIL_ENABLED).toBe(false);
+    expect(MAIL_PROVIDERS).toEqual(['outlook']);
+    expect(mailConfigured('gmail')).toBe(false);
+  });
+});

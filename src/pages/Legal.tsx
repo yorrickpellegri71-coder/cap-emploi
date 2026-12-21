@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 import { Brand, LangSwitch } from '../components/ui';
 import { useI18n } from '../i18n';
 import { LEGAL } from '../lib/legal';
+import { MAIL_PROVIDERS } from '../lib/mailAlerts';
 import { FREE_DOCS, PRICE_EUR } from '../lib/plans';
 import { useSession } from '../lib/session';
 
@@ -27,6 +28,7 @@ function LegalPage({ ns, sections }: { ns: 'legal' | 'terms' | 'privacy'; sectio
   const vars: Record<string, string | number> = {
     editor: LEGAL.editor, company: LEGAL.company || pending, address: LEGAL.address, rcs: LEGAL.rcs || pending,
     vat: LEGAL.vat || pending, permit: LEGAL.permit || pending, email: LEGAL.email, host: LEGAL.host, database: LEGAL.database,
+    mail: new Intl.ListFormat(locale, { type: 'disjunction' }).format(MAIL_PROVIDERS.map((p) => (p === 'gmail' ? 'Gmail' : 'Outlook'))),
     free: FREE_DOCS, monthly: money(PRICE_EUR.monthly), pass: money(PRICE_EUR.pass),
     date: new Date(LEGAL.updated).toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric' }),
   };

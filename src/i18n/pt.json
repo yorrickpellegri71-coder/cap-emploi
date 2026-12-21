@@ -377,7 +377,7 @@
     },
     "mail": {
       "h": "Alertas de e-mail (opção)",
-      "p": "Se ler os seus alertas Gmail ou Outlook, o acesso é só de leitura, a partir do seu navegador e durante a leitura. Só são lidos os e-mails de sites de emprego dos últimos 14 dias para extrair as ofertas; só as ofertas são guardadas."
+      "p": "Se ler os seus alertas de e-mail ({mail}), o acesso é só de leitura, a partir do seu navegador e durante a leitura. Só são lidos os e-mails de sites de emprego dos últimos 14 dias para extrair as ofertas; só as ofertas são guardadas."
     },
     "jobs": {
       "h": "Procura de ofertas",
