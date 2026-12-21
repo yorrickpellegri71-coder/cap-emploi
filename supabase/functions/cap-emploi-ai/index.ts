@@ -12,14 +12,25 @@
 //                 sans clé Claude, elle se contente de collecter les offres du jour (gratuit).
 // Rien n'est jamais envoyé à un employeur : l'envoi reste fait par l'utilisateur, après validation.
 // Les secrets sont communs à tout le projet hôte : ceux de Cap Emploi sont préfixés CAP_ pour ne jamais se mélanger.
-// Attendu : CAP_ANTHROPIC_API_KEY ; facultatifs : CAP_CLAUDE_MODEL, CAP_FREE_DOCS_PER_MONTH, CAP_ALLOWED_ORIGIN, CAP_JOOBLE_API_KEY,
+// Attendu : CAP_ANTHROPIC_API_KEY ; facultatifs : CAP_CLAUDE_MODEL_WRITE, CAP_CLAUDE_MODEL_FAST, CAP_CLAUDE_MODEL, CAP_FREE_DOCS_PER_MONTH, CAP_ALLOWED_ORIGIN, CAP_JOOBLE_API_KEY,
 // CAP_JOOBLE_HOST, CAP_SCHEMA, CAP_CRON_SECRET (tâche quotidienne), CAP_RESEND_API_KEY + CAP_DIGEST_FROM + CAP_APP_URL (e-mail du résumé).
 // SUPABASE_URL, SUPABASE_ANON_KEY et SUPABASE_SERVICE_ROLE_KEY sont fournis par Supabase.
 
 import Anthropic from 'npm:@anthropic-ai/sdk@1.1.0';
 import { createClient, type SupabaseClient } from 'npm:@supabase/supabase-js@2.118.0';
 
-const MODEL = Deno.env.get('CAP_CLAUDE_MODEL') ?? 'claude-opus-5-5';
+// Un modèle par type de tâche, pour limiter le coût :
+// - 'write' : textes que l'utilisateur envoie ou lit de près (dossier de candidature, fiche entreprise) → Sonnet 5.5 ;
+// - 'fast'  : lecture et tri en volume (CV, offres, alertes e-mail, opportunités) → Haiku 5.5, environ 20 fois moins cher.
+// CAP_CLAUDE_MODEL, s'il est posé, remplace les deux (ancien réglage unique).
+type Task = 'write' | 'fast';
+const LEGACY_MODEL = Deno.env.get('CAP_CLAUDE_MODEL');
+const MODELS: Record<Task, string> = {
+  write: LEGACY_MODEL ?? Deno.env.get('CAP_CLAUDE_MODEL_WRITE') ?? 'claude-sonnet-5-5',
+  fast: LEGACY_MODEL ?? Deno.env.get('CAP_CLAUDE_MODEL_FAST') ?? 'claude-haiku-5-5',
+};
+// Haiku n'a pas de modèle de repli côté serveur : le paramètre fallbacks n'est envoyé qu'aux autres modèles.
+const supportsFallback = (model: string) => !model.startsWith('claude-haiku');
 const FREE_DOCS = Number(Deno.env.get('CAP_FREE_DOCS_PER_MONTH') ?? 3);
 const MAX_EXTRACTIONS = 20;
 const MAX_BRIEFS = 30;
@@ -266,12 +277,15 @@ async function recordUsage(admin: Db, userId: string, field: UsageField, usage?:
 }
 
 /** Appel Claude avec sortie JSON contrainte par schéma. */
-async function callClaude(system: string, content: Anthropic.Beta.BetaContentBlockParam[], schema: Record<string, unknown>) {
+async function callClaude(task: Task, system: string, content: Anthropic.Beta.BetaContentBlockParam[], schema: Record<string, unknown>) {
+  const model = MODELS[task];
+  const fallback = supportsFallback(model)
+    ? { betas: ['server-side-fallback-2026-07-01'] as Anthropic.Beta.AnthropicBeta[], fallbacks: 'default' as const }
+    : {};
   const message = await anthropic().beta.messages.stream({
-    model: MODEL,
+    model,
     max_tokens: 32000,
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
+    ...fallback,
     output_config: { effort: 'medium', format: { type: 'json_schema', schema } },
     system,
     messages: [{ role: 'user', content }],
@@ -299,7 +313,7 @@ async function extract(body: Record<string, unknown>, userId: string, admin: Db)
     throw new Fail('cv_missing');
   }
 
-  const { result, usage } = await callClaude(EXTRACT_SYSTEM, content, PROFILE_SCHEMA);
+  const { result, usage } = await callClaude('fast', EXTRACT_SYSTEM, content, PROFILE_SCHEMA);
   await recordUsage(admin, userId, 'extractions', usage);
   return { profile: result };
 }
@@ -337,7 +351,7 @@ async function tailor(body: Record<string, unknown>, userId: string, db: Db, adm
     `Output language: ${LANG_NAMES[lang]}.`,
   ].filter(Boolean).join('\n\n');
 
-  const { result, usage } = await callClaude(profile.senior_mode ? `${TAILOR_SYSTEM}\n\n${SENIOR_RULES}` : TAILOR_SYSTEM, [{ type: 'text', text: context }], TAILOR_SCHEMA);
+  const { result, usage } = await callClaude('write', profile.senior_mode ? `${TAILOR_SYSTEM}\n\n${SENIOR_RULES}` : TAILOR_SYSTEM, [{ type: 'text', text: context }], TAILOR_SCHEMA);
   await recordUsage(admin, userId, 'documents', usage);
 
   const { data: doc, error: insErr } = await db.from('documents').insert({
@@ -372,7 +386,7 @@ async function companyBrief(body: Record<string, unknown>, userId: string, admin
     offer ? `<job_offer>\n${offer}\n</job_offer>` : 'No job offer text: this is a spontaneous application.',
     `Output language: ${LANG_NAMES[lang]}.`,
   ].filter(Boolean).join('\n\n');
-  const { result, usage } = await callClaude(BRIEF_SYSTEM, [{ type: 'text', text }], BRIEF_SCHEMA);
+  const { result, usage } = await callClaude('write', BRIEF_SYSTEM, [{ type: 'text', text }], BRIEF_SCHEMA);
   if (company) result.company = company;
   await recordUsage(admin, userId, 'briefs', usage);
   return { brief: result };
@@ -579,7 +593,7 @@ async function discoverFor(db: Db, admin: Db, userId: string) {
     jobs.length ? `<job_ads>\n${jobs.map((j, i) => `[${i}] ${j.title} | ${j.company} | ${j.location}\n${j.snippet.slice(0, 600)}`).join('\n\n')}\n</job_ads>` : 'No job ads collected today: return an empty jobs list.',
     `Output language: ${LANG_NAMES[profile.ui_lang] ?? 'French'}.`,
   ].filter(Boolean).join('\n\n');
-  const { result, usage: tokens } = await callClaude(DISCOVER_SYSTEM, [{ type: 'text', text }], DISCOVER_SCHEMA);
+  const { result, usage: tokens } = await callClaude('fast', DISCOVER_SYSTEM, [{ type: 'text', text }], DISCOVER_SCHEMA);
   await recordUsage(admin, userId, 'discoveries', tokens);
 
   const clamp = (n: unknown) => Math.max(0, Math.min(100, Math.round(Number(n) || 0)));
@@ -765,7 +779,7 @@ async function analyzeOffer(body: Record<string, unknown>, userId: string, db: D
   if ((usage.analyses ?? 0) >= MAX_ANALYSES) throw new Fail('quota_analyses', 429);
   const lang = typeof body.lang === 'string' && body.lang in LANG_NAMES ? body.lang : profile.ui_lang;
 
-  const { result, usage: tokens } = await callClaude(ANALYZE_SYSTEM, [{ type: 'text', text: [
+  const { result, usage: tokens } = await callClaude('fast', ANALYZE_SYSTEM, [{ type: 'text', text: [
     `<candidate_profile>\n${facts}\n</candidate_profile>`,
     `<job_offer>\n${text.slice(0, MAX_OFFER_CHARS)}\n</job_offer>`,
     `Output language: ${LANG_NAMES[lang] ?? 'French'}.`,
@@ -790,7 +804,7 @@ async function importAlerts(body: Record<string, unknown>, userId: string, db: D
   const usage = await usageRow(admin, userId);
   if ((usage.alert_imports ?? 0) >= MAX_ALERT_IMPORTS) throw new Fail('quota_alerts', 429);
   const text = emails.map((e, i) => `<email index="${i}">\nFrom: ${String(e.from ?? '').slice(0, 200)}\nSubject: ${String(e.subject ?? '').slice(0, 300)}\nDate: ${String(e.date ?? '').slice(0, 60)}\n\n${String(e.text ?? '').slice(0, 12000)}\n</email>`).join('\n\n');
-  const { result, usage: tokens } = await callClaude(ALERTS_SYSTEM, [{ type: 'text', text }], ALERTS_SCHEMA);
+  const { result, usage: tokens } = await callClaude('fast', ALERTS_SYSTEM, [{ type: 'text', text }], ALERTS_SCHEMA);
   await recordUsage(admin, userId, 'alert_imports', tokens);
 
   const rows = new Map<string, Record<string, unknown>>();
