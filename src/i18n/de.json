@@ -377,7 +377,7 @@
     },
     "mail": {
       "h": "E-Mail-Alerts (optional)",
-      "p": "Wenn Sie Ihre Gmail- oder Outlook-Alerts abrufen, erfolgt der Zugriff nur lesend, aus Ihrem Browser und nur für die Dauer des Abrufs. Nur E-Mails von Jobportalen der letzten 14 Tage werden gelesen, um die Anzeigen zu entnehmen; nur die Anzeigen werden gespeichert."
+      "p": "Wenn Sie Ihre E-Mail-Alerts ({mail}) abrufen, erfolgt der Zugriff nur lesend, aus Ihrem Browser und nur für die Dauer des Abrufs. Nur E-Mails von Jobportalen der letzten 14 Tage werden gelesen, um die Anzeigen zu entnehmen; nur die Anzeigen werden gespeichert."
     },
     "jobs": {
       "h": "Stellensuche",

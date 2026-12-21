@@ -377,7 +377,7 @@
     },
     "mail": {
       "h": "E-Mail-Alerten (Optioun)",
-      "p": "Wann Dir Är Gmail- oder Outlook-Alerten ofrufft, ass den Zougang nëmmen zum Liesen, aus Ärem Browser an nëmme fir d’Zäit vum Ofruff. Nëmmen d’E-Maile vun Aarbechtssäite vun de leschten 14 Deeg gi gelies, fir d’Offeren erauszehuelen; nëmmen d’Offere ginn ofgespäichert."
+      "p": "Wann Dir Är E-Mail-Alerten ({mail}) ofrufft, ass den Zougang nëmmen zum Liesen, aus Ärem Browser an nëmme fir d’Zäit vum Ofruff. Nëmmen d’E-Maile vun Aarbechtssäite vun de leschten 14 Deeg gi gelies, fir d’Offeren erauszehuelen; nëmmen d’Offere ginn ofgespäichert."
     },
     "jobs": {
       "h": "Sich no Offeren",

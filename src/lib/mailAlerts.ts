@@ -9,7 +9,17 @@ export type MailProvider = 'gmail' | 'outlook';
 const GOOGLE_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined;
 const MS_ID = import.meta.env.VITE_MS_CLIENT_ID as string | undefined;
 
-export const mailConfigured = (p: MailProvider) => Boolean(p === 'gmail' ? GOOGLE_ID : MS_ID);
+/**
+ * Gmail est désactivé au lancement : pour lire une boîte Gmail dans une appli publique, Google impose une
+ * vérification et un audit de sécurité payant chaque année (sinon 100 testeurs au plus).
+ * Pour le réactiver, il suffit de définir VITE_GMAIL_ENABLED=true (avec VITE_GOOGLE_CLIENT_ID) : le code est intact.
+ */
+export const GMAIL_ENABLED = import.meta.env.VITE_GMAIL_ENABLED === 'true';
+
+/** Messageries proposées aux utilisateurs (relevé et texte de confidentialité). */
+export const MAIL_PROVIDERS: readonly MailProvider[] = GMAIL_ENABLED ? ['gmail', 'outlook'] : ['outlook'];
+
+export const mailConfigured = (p: MailProvider) => MAIL_PROVIDERS.includes(p) && Boolean(p === 'gmail' ? GOOGLE_ID : MS_ID);
 
 /** Expéditeurs habituels des alertes d'emploi au Luxembourg et dans la Grande Région. */
 export const ALERT_SENDERS = [
