@@ -75,7 +75,7 @@ Points à régler côté projet hôte, car ils sont communs à tout le projet :
 Les secrets d’une fonction sont communs à tout le projet : ceux de Cap Emploi sont préfixés `CAP_`.
 
 - Pour activer l’IA : `CAP_ANTHROPIC_API_KEY` (sans elle, les actions IA répondent `ai_disabled`).
-- Facultatifs : `CAP_CLAUDE_MODEL` (défaut `claude-opus-5-5`), `CAP_FREE_DOCS_PER_MONTH` (défaut 3), `CAP_ALLOWED_ORIGIN` (adresse du site), `CAP_SCHEMA` (défaut `cap_emploi`), `CAP_JOOBLE_API_KEY` et `CAP_JOOBLE_HOST` (collecte d’offres), `CAP_CRON_SECRET` (tâche quotidienne, voir `supabase/cron/daily.sql`), `CAP_RESEND_API_KEY`, `CAP_DIGEST_FROM`, `CAP_APP_URL` (e-mail du résumé quotidien).
+- Facultatifs : `CAP_CLAUDE_MODEL_WRITE` (dossier de candidature et fiche entreprise, défaut `claude-sonnet-5-5`), `CAP_CLAUDE_MODEL_FAST` (lecture de CV, analyse d’offres, alertes e-mail, opportunités, défaut `claude-haiku-5-5`), `CAP_CLAUDE_MODEL` (remplace les deux s’il est posé), `CAP_FREE_DOCS_PER_MONTH` (défaut 3), `CAP_ALLOWED_ORIGIN` (adresse du site), `CAP_SCHEMA` (défaut `cap_emploi`), `CAP_JOOBLE_API_KEY` et `CAP_JOOBLE_HOST` (collecte d’offres), `CAP_CRON_SECRET` (tâche quotidienne, voir `supabase/cron/daily.sql`), `CAP_RESEND_API_KEY`, `CAP_DIGEST_FROM`, `CAP_APP_URL` (e-mail du résumé quotidien).
 
 ## Alertes e-mail (option)
 
